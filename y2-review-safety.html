@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>医療安全・放射線安全管理｜2年生復習（治療・核医学ほか）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#203047;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#315b56,#4a8a7b);padding:16px 20px;color:#fff}
+.wrap{width:min(1000px,calc(100% - 32px));margin:auto}
+header .wrap{width:min(1000px,100%)}
+h1{margin:2px 0;font-size:clamp(1.3rem,3.5vw,1.9rem);line-height:1.35}
+header .count{font-size:.85rem;opacity:.9;margin-left:.6em;font-weight:400}
+header p{margin:0;font-size:.9rem}
+main{padding:16px 0 40px}
+.back{display:inline-block;color:#2457a7;font-weight:700;text-decoration:none;margin:0 18px 16px 0}
+.back:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #2457a7;outline-offset:4px}
+.instruction{margin:0 0 18px;color:#526276;font-size:.95rem}
+.panel{background:#fff;border:1px solid #dfe7f0;border-radius:16px;padding:24px;margin-bottom:16px}
+.panel h2{font-size:1.1rem;margin:0 0 8px}
+.scope{margin:0 0 6px;font-weight:700}
+.muted{color:#627187;font-size:.9rem}
+.options{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;color:#526276;margin:14px 0 4px}
+.options label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:.88rem;color:#627187}
+.bar{flex:1;height:8px;background:#e4ebf3;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;background:#2457a7;width:0;transition:width .3s}
+.qnum{font-weight:700;color:#2457a7;font-size:.9rem}
+.qtext{font-size:1.1rem;font-weight:700;margin:.2em 0 .9em}
+.multi-note{display:inline-block;font-size:.8rem;font-weight:700;color:#8a5a00;background:#fff4dc;border-radius:99px;padding:1px 10px;margin-bottom:10px}
+.qimg{display:block;max-width:min(100%,420px);height:auto;margin:0 auto 16px;border-radius:10px;cursor:zoom-in}
+.choices{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.choices.imgs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.choice{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #dfe7f0;border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s;margin:0}
+.choice:hover:not(:disabled){border-color:#2457a7;background:#eef4fb}
+.choice:disabled{cursor:default}
+.choice .no{flex:none;width:26px;height:26px;border-radius:50%;background:#eef4fb;color:#2457a7;display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-top:1px}
+.choice .body{flex:1;min-width:0}
+.choice img{max-width:100%;height:auto;display:block}
+.choices.imgs .choice{flex-direction:column;align-items:center}
+.choices.tf{grid-template-columns:1fr 1fr}
+.choices.tf .choice{flex-direction:column;align-items:center;text-align:center;padding:14px 8px;font-weight:700}
+.choices.tf .choice .no{display:none}
+.choices.tf .choice .body{font-size:1.05rem}
+.choices.tf .cfb{text-align:left;font-weight:400}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;color:#2457a7;background:#eef4fb;border:1px solid #c9d9ee;border-radius:99px;padding:0 10px;margin-bottom:4px}
+.qtext .stem{font-weight:400;font-size:.9rem;color:#526276;background:#f6f8fb;border-radius:8px;padding:8px 12px;margin:2px 0 10px;line-height:1.65}
+.badge.judge-b{color:#1f7a4f;background:#e8f7ef;border-color:#bfe3cf}
+.qtext .judge{margin-top:2px}
+.rq .stem{font-weight:400;color:#627187;font-size:.88rem}
+.rq .badge{margin:2px 4px 2px 0}
+.qtag{font-weight:400;color:#627187;font-size:.8rem;margin-left:.5em}
+.dots.many .dot{width:28px;height:28px;font-size:.75rem}
+.choice.selected{border-color:#2457a7;background:#eef4fb}
+.choice.selected .no{background:#2457a7;color:#fff}
+.choice.correct{border-color:#1f9d63;background:#e8f7ef}
+.choice.correct .no{background:#1f9d63;color:#fff}
+.choice.wrong{border-color:#c94040;background:#fdeeee}
+.choice.wrong .no{background:#c94040;color:#fff}
+.choice.missed{border-style:dashed;border-color:#1f9d63}
+.cfb{display:none;margin-top:6px;font-size:.88rem;color:#526276;border-top:1px dashed #d5dee8;padding-top:6px}
+.answered .cfb{display:block}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid #dfe7f0;background:#fff;color:#526276;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:0;margin:0}
+.dot.ok{background:#1f9d63;border-color:#1f9d63;color:#fff}
+.dot.ng{background:#c94040;border-color:#c94040;color:#fff}
+.dot.cur{outline:3px solid #2457a7;outline-offset:2px}
+.exp-box{font-weight:400;color:#203047;margin-top:6px;line-height:1.75}
+.notice{margin-top:16px;border-radius:12px;padding:14px 16px;background:#fff4dc;color:#6b4a00;font-weight:700}
+.notice[hidden]{display:none}
+.actions .left{margin-right:auto}
+.tag.na{background:#eef1f5;color:#627187}
+.verdict{display:none;margin-top:16px;border-radius:12px;padding:12px 16px;font-weight:700}
+.verdict.show{display:block}
+.verdict.ok{background:#e8f7ef;color:#1f7a4f}
+.verdict.ng{background:#fdeeee;color:#a12f2f}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid #2457a7;background:#2457a7;color:#fff;border-radius:8px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.btn.ghost{background:#fff;color:#2457a7}
+.btn[hidden],.actions[hidden]{display:none}
+.next-set{background:#1f9d63;border-color:#1f9d63;text-decoration:none;display:inline-block}
+.score{font-size:2.6rem;font-weight:800;color:#2457a7;margin:.1em 0;line-height:1.3}
+.score small{font-size:1rem;color:#627187;font-weight:600}
+.passmsg{font-weight:700}
+.passmsg.ok{color:#1f7a4f}.passmsg.ng{color:#a12f2f}
+.review-item{border-top:1px solid #e4ebf3;padding:14px 0}
+.review-item:first-of-type{border-top:none}
+.rq{font-weight:700}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.tag.ok{background:#e8f7ef;color:#1f7a4f}.tag.ng{background:#fdeeee;color:#a12f2f}
+.ans{font-size:.92rem;margin:.3em 0}
+.ans img{height:2.2em;width:auto;vertical-align:middle;margin:0 2px}
+.exp{font-size:.88rem;color:#526276;margin:.2em 0 0;padding-left:1em}
+.zoom{position:fixed;inset:0;background:rgba(10,20,35,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
+.zoom.show{display:flex}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+footer{text-align:center;color:#627187;font-size:.8rem;padding:0 16px 24px}
+@media(max-width:600px){.panel{padding:16px}header{padding:10px 16px}header p{font-size:.75rem}h1{font-size:1.2rem}main{padding:10px 0 32px}.back{margin:0 14px 8px 0;font-size:.9rem}.instruction{font-size:.85rem;margin-bottom:12px;line-height:1.6}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>2年生復習（治療・核医学ほか）／ 後期中間試験</p><h1>医療安全・放射線安全管理<span class="count">全20問</span></h1></div></header>
+<main class="wrap">
+  <nav aria-label="戻る"><a class="back" href="./year2.html">← 2年向けの問題集一覧へ</a><a class="back" href="./portal.html">学習ポータルにもどる</a></nav>
+  <p class="instruction">各問題に解答して正誤と解説を確認しましょう。正解だと思う選択肢をタップまたはクリックするとすぐに解答が表示されます。「スキップ」で後回しにしたり、上の番号から好きな問題に移動したりできます。最後に合計得点を確認でき、何度でも取り組めます。</p>
+
+  <section class="panel" id="start">
+    <p class="scope">医療安全管理学・放射線安全管理学</p>
+    <p class="muted">全20問 ／ 目標：60%以上の正解 ／ 令和8年度 2年後期 国家試験形式 中間試験より（問題番号は試験の番号です）</p>
+    
+    <div class="options">
+      <label><input type="checkbox" id="optShuffleQ" checked> 問題の順番をシャッフル</label>
+      <label><input type="checkbox" id="optShuffleC" checked> 選択肢をシャッフル</label>
+    </div>
+    <p class="muted" id="bestStart"></p>
+    <div class="actions"><button class="btn" id="btnStart">開始</button></div>
+  </section>
+
+  <section class="panel" id="quiz" hidden>
+    <div class="progress"><span id="progText"></span><div class="bar"><span id="progBar"></span></div><span id="scoreNow"></span></div>
+    <ul class="dots" id="dots" aria-label="問題一覧（押すとその問題へ移動）"></ul>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="multiNote"></div>
+    <div id="qimgWrap"></div>
+    <ul class="choices" id="choices"></ul>
+    <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+    <div class="notice" id="notice" hidden>
+      <div id="noticeText"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnToUnanswered">未回答の問題へ</button>
+        <button class="btn" id="btnFinishAnyway">このまま結果を表示</button>
+      </div>
+    </div>
+    <div class="actions" id="navActions">
+      <button class="btn ghost left" id="btnPrev">← 前へ</button>
+      <button class="btn ghost" id="btnSkip" hidden>スキップ</button>
+      <button class="btn" id="btnCheck" hidden disabled>解答</button>
+      <button class="btn" id="btnNext" hidden>次へ →</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="panel">
+      <h2>結果</h2>
+      <div class="score" id="scoreBig"></div>
+      <div class="passmsg" id="passMsg"></div>
+      <div class="muted" id="bestResult"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnRetryWrong">間違えた問題だけ解き直す</button>
+        <button class="btn" id="btnRetryAll">もう一度挑戦</button>
+        <a class="btn next-set" id="btnNextSet" hidden></a>
+      </div>
+    </div>
+    <div class="panel"><h2>ふりかえり</h2><div id="review"></div></div>
+  </section>
+</main>
+<footer>放射線技術学 学習ポータル</footer>
+<div class="zoom" id="zoom"><img alt="拡大画像" id="zoomImg"></div>
+
+<script>
+/* ===== 問題データ =====
+   q: 問題文 / img: 問題の画像(任意)
+   exp: 解答後に表示するまとめの解説(任意)
+   choices: t=選択肢の文, img=選択肢の画像, ok=正解ならtrue, fb=選択肢ごとの解説(任意)
+   正解(ok:true)を2つ以上にすると「2つ選べ」形式になります。 */
+const QUESTIONS = [
+  {
+    "q": "針刺し事故によって感染するのはどれか。",
+    "tag": "中間試験 問題11",
+    "exp": "針刺し事故で感染するのは血液媒介感染症（HBV・HCV・HIV）。A型肝炎・ノロウイルスは経口感染、RSウイルスは飛沫・接触感染。ヘルペスウイルスは主に接触感染。",
+    "choices": [
+      {
+        "t": "A型肝炎ウィルス",
+        "ok": false
+      },
+      {
+        "t": "ヘルペスウィルス",
+        "ok": false
+      },
+      {
+        "t": "RSウィルス",
+        "ok": false
+      },
+      {
+        "t": "ヒト免疫不全ウィルス",
+        "ok": true
+      },
+      {
+        "t": "ノロウィルス",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "空気感染を予防するための医療従事者の個人防護具で適切なのはどれか。",
+    "tag": "中間試験 問題12",
+    "exp": "空気感染（結核・麻疹・水痘）の対策では、医療従事者はN95マスクを着用する。患者にはサージカルマスクを着けてもらい、陰圧個室で管理する。",
+    "choices": [
+      {
+        "t": "シューズカバー",
+        "ok": false
+      },
+      {
+        "t": "タオル",
+        "ok": false
+      },
+      {
+        "t": "フェイスシールド",
+        "ok": false
+      },
+      {
+        "t": "N95マスク",
+        "ok": true
+      },
+      {
+        "t": "手袋",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "安全管理措置として適切でないのはどれか。2つ選べ。",
+    "tag": "中間試験 問題13",
+    "exp": "閉じたネットワークでも、USBメモリや保守回線などから感染する危険があるため、OSやソフトの更新は必要。サーバ室は施錠に加えて、入退室の記録・管理も必要。",
+    "choices": [
+      {
+        "t": "データに対しアクセス制御をする必要がある。",
+        "ok": false
+      },
+      {
+        "t": "医療機関のネットワークはインターネットにつながっていないため、OSを常に最新にしておく必要はない。",
+        "ok": true
+      },
+      {
+        "t": "サーバ室は施錠しておけば入退室を管理する必要はない。",
+        "ok": true
+      },
+      {
+        "t": "職員に対し情報セキュリティ教育を行う必要がある。",
+        "ok": false
+      },
+      {
+        "t": "情報セキュリティインシデントが生じた場合を想定して緊急連絡網を用意する必要がある。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "ヒューマンエラーに対する人間工学的アプローチとして誤っているのはどれか。2つ選べ。",
+    "tag": "中間試験 問題14",
+    "exp": "フールプルーフ＝誤操作ができない（しても危険にならない）仕組み。フェイルセーフ＝故障しても安全側にはたらく仕組み。選択肢1と2は定義が逆になっている。インターロックはフールプルーフの一種。※一般的な定義では、エラーレジスタンス＝エラーを起こしにくくすること、エラートレランス＝エラーが起きても影響を小さくすることで、選択肢4・5も定義が逆になっている点に注意。",
+    "choices": [
+      {
+        "t": "フールプルーフは、システムの一部に故障が起きても全体に影響が出ない仕組みをいう。",
+        "ok": true
+      },
+      {
+        "t": "フェイルセーフは、人間が誤操作を起こすことができないような仕組みをいう。",
+        "ok": true
+      },
+      {
+        "t": "インターロックは、フールプルーフの一種であり、ある一定の条件が成立しないと機能が起動できない機構である。",
+        "ok": false
+      },
+      {
+        "t": "エラーレジスタンスは、エラーが発生してもシステム全体に影響が及ばないようにする仕組みをいう。",
+        "ok": false
+      },
+      {
+        "t": "エラートレランスは、エラーが発生しにくいようにシステムを設計することをいう。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "ヒューマンエラーを引き起こす認知特性で、正しいのはどれか。",
+    "tag": "中間試験 問題15",
+    "exp": "こじつけ解釈は、矛盾する情報を自分に都合よく解釈してしまう特性。ゲシュタルト特性＝情報を「まとまり」として知覚する、正常性バイアス＝ある範囲までの異常を正常とみなす、期待聴取＝自分が期待しているように聞いてしまう。忘却曲線は時間とともに記憶が失われることを示すもの。",
+    "choices": [
+      {
+        "t": "ゲシュタルト特性 ----- ある範囲までの異常を正常範囲として解釈してしまう。",
+        "ok": false
+      },
+      {
+        "t": "忘却曲線 ----- 緊急時や非常時に古い記憶が思い出されてしまう。",
+        "ok": false
+      },
+      {
+        "t": "こじつけ解釈 ----- 矛盾する情報を自己流に解釈し話を脚色してしまう。",
+        "ok": true
+      },
+      {
+        "t": "正常性バイアス ----- 自分が期待しているように聞いてしまう。",
+        "ok": false
+      },
+      {
+        "t": "期待聴取 ----- 知情報を「まとまり」として知覚する特性がある。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "インシデント・レポートや改善策で正しいのはどれか。2つ選べ。",
+    "tag": "中間試験 問題16",
+    "exp": "インシデント・レポートは原因分析と業務改善のためのもので、提出しておくことで、係争になった場合に病院の支援も受けやすい。医療法で義務付けられてはいない。報告が少ないことは安全とは限らず、報告文化が根付いていない可能性もある。関わった職種はそれぞれ報告する。",
+    "choices": [
+      {
+        "t": "インシデント・レポートは業務改善につながる。",
+        "ok": true
+      },
+      {
+        "t": "インシデント・レポートは医療法で義務付けられている。",
+        "ok": false
+      },
+      {
+        "t": "インシデント・レポートは報告数が少ないほうが安全に保たれていることを示す。",
+        "ok": false
+      },
+      {
+        "t": "インシデント・レポートを提出することで、仮に事例が係争などに発展した場合に病院からの支援を受けやすい。",
+        "ok": true
+      },
+      {
+        "t": "インシデント・レポートは１つの職種が提出すれば複数の職種がかかわっていたとしてもその他の職種は報告する必要がない。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "医療安全に関する記述で、誤っているのはどれか。",
+    "tag": "中間試験 問題17",
+    "exp": "RCA（根本原因分析）は、起きた事故を振り返って根本原因を探し、再発防止につなげる手法。事故の未然防止（予測）に使うのはFMEA。ハインリッヒの法則は1：29：300。",
+    "choices": [
+      {
+        "t": "チームステップス（TeamSTEPPS）はノンテクニカルスキルであるチームワークの向上に役立つ。",
+        "ok": false
+      },
+      {
+        "t": "RCA（Root Cause Analysis）解析は、事故の未然防止に役立つ。",
+        "ok": true
+      },
+      {
+        "t": "FMEA（Failure Mode and Effects Analysis）は、設計や計画の段階でリスクを予測し、工程や製品に潜む問題を事前に取り除くための管理手法である。",
+        "ok": false
+      },
+      {
+        "t": "スイスチーズモデルは、多層的な防御策の穴が偶然一直線に並ぶことで事故が発生することを示すモデルである。",
+        "ok": false
+      },
+      {
+        "t": "ハインリッヒの法則は、1件の重大事故の背後に２９件の軽微な事故と３００件のヒヤリ・ハットが存在することを示した法則である。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "MRI検査における安全管理に関する記述で誤っているのはどれか。",
+    "tag": "中間試験 問題18",
+    "exp": "騒音は傾斜磁場コイルの振動によるもの。磁気閃光も磁場の変動による誘導電流で起こる。RF照射による影響は発熱（SAR）。通常操作モードの静磁場は3 Tまで。",
+    "choices": [
+      {
+        "t": "MRIの強い静磁場の影響により、めまいやふらつきを生じることがある。",
+        "ok": false
+      },
+      {
+        "t": "静磁場の人体への影響を考慮し、通常操作モードでの静磁場強度は3Tまでと規定されている。",
+        "ok": false
+      },
+      {
+        "t": "傾斜磁場の時間的変動により、人体内に誘導電流が生じることがある。",
+        "ok": false
+      },
+      {
+        "t": "傾斜磁場の出力が大きいと、末梢神経や心臓に刺激を与える可能性がある。",
+        "ok": false
+      },
+      {
+        "t": "RF照射による人体への影響には、騒音や磁気閃光がある。",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "q": "アナフィラキシーの症状として誤っているのはどれか。",
+    "tag": "中間試験 問題19",
+    "exp": "アナフィラキシーでは、皮膚症状（じんましん・紅斑）、呼吸器症状（呼吸困難・喘鳴）、循環器症状（血圧低下・意識消失）、消化器症状（嘔気・嘔吐）がみられる。高熱や白血球増加は感染症の所見。",
+    "choices": [
+      {
+        "t": "呼吸困難や喘鳴などの呼吸器症状がみられる。",
+        "ok": false
+      },
+      {
+        "t": "血圧低下や意識消失などの循環器症状がみられる。",
+        "ok": false
+      },
+      {
+        "t": "じんましんや紅斑などの皮膚症状がみられる。",
+        "ok": false
+      },
+      {
+        "t": "高熱や白血球増加などの感染症状がみられる。",
+        "ok": true
+      },
+      {
+        "t": "嘔気や嘔吐などの消化器症状がみられる。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "感染対策に関する記述で、正しいのはどれか。",
+    "tag": "中間試験 問題20",
+    "exp": "易感染状態の患者は、外から病原体が入らないよう陽圧個室で管理する（空気感染する患者は陰圧個室）。レッドゾーンは必要最小限にする。PPEはグリーンゾーンで着用し、脱衣はイエローゾーンで行う。使用済みの針はリキャップしない。エンベロープウイルスはアルコールが効きやすい。",
+    "choices": [
+      {
+        "t": "院内のゾーニングにおけるレッドゾーンは、グリーンゾーンよりも広く設定する。",
+        "ok": false
+      },
+      {
+        "t": "個人防護具（PPE）の着用はレッドゾーンで行い、脱衣はグリーンゾーンで行う。",
+        "ok": false
+      },
+      {
+        "t": "易感染状態の免疫不全患者に対しては、陽圧に保った個室管理が望ましい。",
+        "ok": true
+      },
+      {
+        "t": "使用済みの針は、安全のためキャップをして耐貫通性の容器に破棄する。",
+        "ok": false
+      },
+      {
+        "t": "エンベロープウイルスはアルコールに耐性があるため、次亜塩素酸による消毒が有効である。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線防護体系における考え方で正しいのはどれか。",
+    "tag": "中間試験 問題61",
+    "exp": "防護の最適化（ALARA）では、経済的・社会的要因を考慮して線量を合理的に達成できる限り低くする。医療被ばくに線量限度は適用されない。線量拘束値は最適化に使う。線量限度は線量拘束値より高い。最初に考えるのは行為の正当化。",
+    "choices": [
+      {
+        "t": "医療被ばくに線量限度が適用される。",
+        "ok": false
+      },
+      {
+        "t": "線量拘束値は行為の正当化に利用される。",
+        "ok": false
+      },
+      {
+        "t": "線量限度は線量拘束値より低値に設定される。",
+        "ok": false
+      },
+      {
+        "t": "防護の最適化では経済的・社会的要因を考慮しなければならない。",
+        "ok": true
+      },
+      {
+        "t": "放射線被ばくを伴う行為は防護の最適化を最初に考慮しなければならない。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "組織加重係数で正しいのはどれか。",
+    "tag": "中間試験 問題62",
+    "exp": "組織加重係数は実効線量を求めるために導入されたもので、組織の合計は1（各組織の値は1より小さい）。放射線の種類で変わるのは放射線加重係数。確率的影響の評価に用いる。",
+    "choices": [
+      {
+        "t": "１よりも大きい。",
+        "ok": false
+      },
+      {
+        "t": "放射線の種類によって異なる。",
+        "ok": false
+      },
+      {
+        "t": "確定的影響の線量評価に用いる。",
+        "ok": false
+      },
+      {
+        "t": "内部被ばくと外部被ばくとでは異なる。",
+        "ok": false
+      },
+      {
+        "t": "実効線量を定義するために導入された。",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "q": "等価線量を算出するのに必要なのはどれか。2つ選べ。",
+    "tag": "中間試験 問題63",
+    "exp": "等価線量 ＝ 組織の平均吸収線量 × 放射線加重係数。組織加重係数を使うのは実効線量。",
+    "choices": [
+      {
+        "t": "組織重量",
+        "ok": false
+      },
+      {
+        "t": "線質係数",
+        "ok": false
+      },
+      {
+        "t": "組織加重係数",
+        "ok": false
+      },
+      {
+        "t": "放射線加重係数",
+        "ok": true
+      },
+      {
+        "t": "組織の平均吸収線量",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "q": "放射線防護に用いられる実用量はどれか。",
+    "tag": "中間試験 問題64",
+    "exp": "実用量は、実際に測定できる量として定められた周辺線量当量・方向性線量当量・個人線量当量。等価線量・実効線量は防護量（直接は測定できない）。",
+    "choices": [
+      {
+        "t": "カーマ",
+        "ok": false
+      },
+      {
+        "t": "吸収線量",
+        "ok": false
+      },
+      {
+        "t": "等価線量",
+        "ok": false
+      },
+      {
+        "t": "個人線量当量",
+        "ok": true
+      },
+      {
+        "t": "預託実効線量",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線被ばくについて正しいのはどれか。2つ選べ。",
+    "tag": "中間試験 問題65",
+    "exp": "医療被ばくには線量限度がない。X線束（照射野）はフィルム（受像面）の大きさ以内にする。悪性腫瘍（確率的影響）にはしきい値がないとされる。生殖腺防護は生殖年齢などを考慮する。日本の自然放射線による被ばくは約2.1 mSv/年。",
+    "choices": [
+      {
+        "t": "放射線被ばくによる悪性腫瘍の発生には，しきい値が定められている。",
+        "ok": false
+      },
+      {
+        "t": "医療被ばくに線量限度はない。",
+        "ok": true
+      },
+      {
+        "t": "X線検査時の生殖腺防護は患者の年齢を問わず実施する。",
+        "ok": false
+      },
+      {
+        "t": "撮影に用いるX線束はフィルムの大きさ以内にする。",
+        "ok": true
+      },
+      {
+        "t": "我が国の国民一人あたりの自然放射線による被ばく線量は5 mSvである。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "内部被ばくに関する放射線防護の原則で重要でないのはどれか。",
+    "tag": "中間試験 問題66",
+    "exp": "内部被ばく防護の原則は、閉じ込め・集中、希釈・分散（2C3D）など。遮へいは外部被ばく防護の原則（時間・距離・遮へい）。",
+    "choices": [
+      {
+        "t": "閉じ込め",
+        "ok": false
+      },
+      {
+        "t": "集中",
+        "ok": false
+      },
+      {
+        "t": "希釈",
+        "ok": false
+      },
+      {
+        "t": "分散",
+        "ok": false
+      },
+      {
+        "t": "遮へい",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "q": "放射線の影響でしきい値があるのはどれか。2つ選べ。",
+    "tag": "中間試験 問題67",
+    "exp": "確定的影響（脱毛・白内障など）にはしきい値がある。がん・白血病・遺伝的影響は確率的影響で、しきい値がないとされる。",
+    "choices": [
+      {
+        "t": "脱毛",
+        "ok": true
+      },
+      {
+        "t": "肺癌",
+        "ok": false
+      },
+      {
+        "t": "白内障",
+        "ok": true
+      },
+      {
+        "t": "白血病",
+        "ok": false
+      },
+      {
+        "t": "遺伝的影響",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "線量限度で正しいのはどれか。",
+    "tag": "中間試験 問題68",
+    "exp": "妊娠中の女子の腹部表面の等価線量限度は2 mSv（妊娠を知った時から出産まで）。緊急作業は100 mSv、皮膚は500 mSv/年、水晶体は50 mSv/年かつ100 mSv/5年、実効線量は100 mSv/5年かつ50 mSv/年。",
+    "choices": [
+      {
+        "t": "緊急作業の実効線量は150 mSvである。",
+        "ok": false
+      },
+      {
+        "t": "皮膚の等価線量は1年間につき350 mSvである。",
+        "ok": false
+      },
+      {
+        "t": "妊娠中の女子腹部表面の等価線量は2 mSvである。",
+        "ok": true
+      },
+      {
+        "t": "眼の水晶体の等価線量は1年間につき100 mSvである。",
+        "ok": false
+      },
+      {
+        "t": "実効線量は1年間につき20mSvで5年間100 mSvである。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線被ばくで誤っているのはどれか。",
+    "tag": "中間試験 問題69",
+    "exp": "ラドンガスは吸入されて肺を内部被ばくさせる。体内の有効半減期は物理的半減期と生物学的半減期の両方で決まるので、物理的半減期より短くなる。",
+    "choices": [
+      {
+        "t": "放射性ヨードによる内部被ばくは甲状腺に生じる。",
+        "ok": false
+      },
+      {
+        "t": "ラドンガスによる主な被ばくは外部被ばくである。",
+        "ok": true
+      },
+      {
+        "t": "外部被ばく線量は線源からの距離の2乗に反比例する。",
+        "ok": false
+      },
+      {
+        "t": "β線による外部被ばくの遮へいは数mm厚のアルミ板で可能である。",
+        "ok": false
+      },
+      {
+        "t": "体内に取り込まれた放射性物質の有効半減期は物理的半減期より短くなる。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "国際放射線防護委員会〈ICRP〉2007年勧告において公衆被ばくとみなされるのはどれか。2つ選べ。",
+    "tag": "中間試験 問題70",
+    "exp": "ICRP 2007年勧告では、航空機の乗客や放射線業務従事者の胎児の被ばくは公衆被ばくとみなされる。宇宙飛行士やウラン鉱山従事者は職業被ばく、患者の介助者は医療被ばく。",
+    "choices": [
+      {
+        "t": "宇宙飛行士の被ばく",
+        "ok": false
+      },
+      {
+        "t": "ウラン鉱山従事者の被ばく",
+        "ok": false
+      },
+      {
+        "t": "航空機を利用する乗客の被ばく",
+        "ok": true
+      },
+      {
+        "t": "Ｘ線撮影時の患者介助者の被ばく",
+        "ok": false
+      },
+      {
+        "t": "放射線業務従事者の胎児の被ばく",
+        "ok": true
+      }
+    ]
+  }
+];
+const PASS = 60;
+/* 結果画面の「次の問題に進む」ボタンのリンク先（不要なら null） */
+const NEXT_SET = null;
+const STORAGE_KEY = "quiz-y2review-safety-best";
+
+/* ===== 動作部分（通常は編集不要） ===== */
+const $ = id => document.getElementById(id);
+let order=[], pos=0, state=[], corder=[], selected=new Set();
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getBest(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY));}catch(e){return null;}}
+function setBest(v){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(v));}catch(e){}}
+function showBest(el){const b=getBest();el.textContent=b?`これまでの最高記録：${b.score} / ${b.total}問（${b.date}）`:"";}
+function choiceHTML(c){return c.img?`<img src="${c.img}" alt="${c.t||"選択肢の画像"}">`:(c.t||"");}
+function correctIdx(q){return q.choices.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);}
+function nCorrect(){return state.filter(s=>s&&s.ok).length;}
+function nAnswered(){return state.filter(Boolean).length;}
+
+function start(list){
+  const base=list||QUESTIONS.map((_,i)=>i);
+  order=$("optShuffleQ").checked?shuffle(base):base;
+  const sc=$("optShuffleC").checked;
+  corder=order.map(qi=>{const ix=QUESTIONS[qi].choices.map((_,i)=>i);return (sc&&!QUESTIONS[qi].tf)?shuffle(ix):ix;});
+  state=order.map(()=>null);pos=0;
+  $("start").hidden=true;$("result").hidden=true;$("quiz").hidden=false;
+  render();toQuizTop();
+}
+
+function renderDots(){
+  const ul=$("dots");ul.innerHTML="";ul.className="dots"+(order.length>12?" many":"");
+  order.forEach((_,i)=>{
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.className="dot"+(state[i]?(state[i].ok?" ok":" ng"):"")+(i===pos?" cur":"");
+    b.textContent=i+1;b.title=state[i]?(state[i].ok?"正解":"不正解"):"未回答";
+    b.setAttribute("aria-label",`問題${i+1}（${b.title}）`);
+    b.addEventListener("click",()=>go(i));
+    li.appendChild(b);ul.appendChild(li);
+  });
+}
+
+function render(){
+  const q=QUESTIONS[order[pos]], st=state[pos], multi=correctIdx(q).length>1;
+  selected=new Set();
+  $("notice").hidden=true;$("navActions").hidden=false;
+  $("progText").textContent=`${pos+1} / ${order.length}`;
+  $("progBar").style.width=(nAnswered()/order.length*100)+"%";
+  $("scoreNow").textContent=`正解 ${nCorrect()}`;
+  renderDots();
+  $("qnum").innerHTML=`問題 ${pos+1}`+(q.tag?`<span class="qtag">${q.tag}</span>`:"");
+  $("qtext").innerHTML=q.q;
+  $("multiNote").innerHTML=multi?`<span class="multi-note">${correctIdx(q).length}つ選んでから「解答」を押してください</span>`:"";
+  $("qimgWrap").innerHTML=q.img?`<img class="qimg" src="${q.img}" alt="問題の画像（タップで拡大）">`:"";
+  const ul=$("choices");ul.innerHTML="";ul.className="choices"+(q.choices.some(c=>c.img)?" imgs":"")+(q.tf?" tf":"");
+  corder[pos].forEach((orig,n)=>{
+    const c=q.choices[orig],li=document.createElement("li"),b=document.createElement("button");
+    b.className="choice";b.dataset.orig=orig;
+    b.innerHTML=`<span class="no">${n+1}</span><span class="body">${choiceHTML(c)}${c.fb?`<span class="cfb">${c.fb}</span>`:""}</span>`;
+    b.addEventListener("click",()=>multi?toggle(orig,b,q):answer(new Set([orig])));
+    li.appendChild(b);ul.appendChild(li);
+  });
+  $("verdict").className="verdict";
+  if(st)showAnswered(q,st);
+  $("btnPrev").disabled=pos===0;
+  $("btnSkip").hidden=!!st;
+  $("btnCheck").hidden=!multi||!!st;$("btnCheck").disabled=true;
+  $("btnNext").hidden=!st;
+  $("btnNext").textContent=pos===order.length-1?"結果を表示":"次へ →";
+}
+
+function showAnswered(q,st){
+  $("choices").classList.add("answered");
+  document.querySelectorAll(".choice").forEach(b=>{
+    b.disabled=true;
+    const o=Number(b.dataset.orig);
+    if(q.choices[o].ok)b.classList.add("correct",...(st.chosen.includes(o)?[]:["missed"]));
+    else if(st.chosen.includes(o))b.classList.add("wrong");
+  });
+  const v=$("verdict");
+  v.className="verdict show "+(st.ok?"ok":"ng");
+  v.innerHTML=(st.ok?"正解！":"不正解… 緑の枠が正解です。")+(q.exp?`<div class="exp-box">${q.exp}</div>`:"");
+}
+
+function toggle(orig,b,q){
+  if(selected.has(orig)){selected.delete(orig);b.classList.remove("selected");}
+  else{selected.add(orig);b.classList.add("selected");}
+  $("btnCheck").disabled=selected.size!==correctIdx(q).length;
+}
+
+function answer(chosen){
+  const q=QUESTIONS[order[pos]],ans=correctIdx(q);
+  const ok=chosen.size===ans.length&&ans.every(i=>chosen.has(i));
+  state[pos]={chosen:[...chosen],ok};
+  render();
+  $("btnNext").focus({preventScroll:true});
+}
+
+function toQuizTop(){$("quiz").scrollIntoView({behavior:"smooth",block:"start"});}
+function go(i){pos=i;render();toQuizTop();}
+function next(){
+  if(pos<order.length-1){go(pos+1);return;}
+  endCheck();
+}
+function skip(){
+  const un=state.map((s,i)=>s?-1:i).filter(i=>i>=0&&i!==pos);
+  const after=un.find(i=>i>pos);
+  if(pos<order.length-1)go(pos+1);
+  else if(un.length)go(after!==undefined?after:un[0]);
+  else endCheck();
+}
+function endCheck(){
+  const un=state.filter(s=>!s).length;
+  if(!un){finish();return;}
+  $("noticeText").textContent=`未回答の問題が ${un} 問あります。未回答の問題は「不正解」として集計されます。`;
+  $("notice").hidden=false;$("navActions").hidden=true;
+  $("notice").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function finish(){
+  $("quiz").hidden=true;$("result").hidden=false;
+  const correct=nCorrect();
+  $("scoreBig").innerHTML=`${correct}<small> / ${order.length}問</small>`;
+  const full=order.length===QUESTIONS.length,pm=$("passMsg");
+  if(full){
+    const pass=correct/order.length*100>=PASS;
+    pm.className="passmsg "+(pass?"ok":"ng");
+    pm.textContent=pass?`目標（${PASS}%）達成！`:`目標（${PASS}%）まであと少し。解説を見直してもう一度挑戦しよう。`;
+    const b=getBest();
+    if(!b||correct>b.score){const d=new Date();setBest({score:correct,total:order.length,date:`${d.getMonth()+1}/${d.getDate()}`});}
+  }else pm.textContent="";
+  showBest($("bestResult"));
+  $("btnRetryWrong").hidden=!state.some(s=>!s||!s.ok);
+  const rv=$("review");rv.innerHTML="";
+  order.forEach((qi,n)=>{
+    const q=QUESTIONS[qi],st=state[n],ans=correctIdx(q);
+    const fmt=list=>list.map(i=>choiceHTML(q.choices[i])).join("、");
+    const tag=!st?`<span class="tag na">未回答</span>`:`<span class="tag ${st.ok?"ok":"ng"}">${st.ok?"正解":"不正解"}</span>`;
+    const line=!st?`正解：${fmt(ans)}`:st.ok?`正解：${fmt(ans)}`:`あなたの解答：${fmt(st.chosen)} ／ 正解：${fmt(ans)}`;
+    let fbs=q.exp?`<p class="exp">${q.exp}</p>`:"";
+    q.choices.forEach((c,i)=>{ if(c.fb&&!c.ok&&st&&st.chosen.includes(i)) fbs+=`<p class="exp">✗ ${c.fb}</p>`;
+                               if(c.fb&&c.ok&&!q.exp) fbs+=`<p class="exp">✓ ${c.fb}</p>`; });
+    const div=document.createElement("div");div.className="review-item";
+    div.innerHTML=`<div class="rq">${tag}問題${n+1}　${q.q}</div><div class="ans">${line}</div>${fbs}`;
+    rv.appendChild(div);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("btnStart").addEventListener("click",()=>start());
+$("btnCheck").addEventListener("click",()=>answer(selected));
+$("btnNext").addEventListener("click",next);
+$("btnPrev").addEventListener("click",()=>{if(pos>0)go(pos-1);});
+$("btnSkip").addEventListener("click",skip);
+$("btnToUnanswered").addEventListener("click",()=>go(state.findIndex(s=>!s)));
+$("btnFinishAnyway").addEventListener("click",finish);
+$("btnRetryAll").addEventListener("click",()=>start());
+$("btnRetryWrong").addEventListener("click",()=>start(order.filter((qi,i)=>!state[i]||!state[i].ok)));
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("qimg")){$("zoomImg").src=e.target.src;$("zoom").classList.add("show");}
+  else if(e.target.closest("#zoom"))$("zoom").classList.remove("show");
+});
+showBest($("bestStart"));
+if(NEXT_SET){const a=$("btnNextSet");a.href=NEXT_SET.url;a.textContent=`次の問題に進む（${NEXT_SET.label}）→`;a.hidden=false;}
+</script>
+</body>
+</html>

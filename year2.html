@@ -23,6 +23,19 @@
     .status { display:inline-block; align-self:flex-start; border-radius:999px; padding:4px 11px; background:#edf1f6; color:#53647a; font-size:.82rem; margin-top:16px; }
     .back { display:inline-block; margin-top:24px; color:var(--accent); text-decoration:none; font-weight:600; }
     .back:hover { text-decoration:underline; }
+    .review { background:white; border:1px solid var(--line); border-left:5px solid #4a8a7b; border-radius:16px; padding:20px 22px; margin:0 0 22px; box-shadow:0 5px 18px rgba(29,52,79,.05); }
+    .review h2 { font-size:1.15rem; margin:0 0 4px; }
+    .review .sub { margin:0 0 14px; color:var(--muted); font-size:.9rem; }
+    .sets { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+    .set { display:flex; flex-direction:column; gap:4px; padding:13px 14px; border:1px solid #9cc9b8; border-radius:12px; background:#eef7f3; color:var(--ink); text-decoration:none; }
+    .set:hover { box-shadow:0 4px 14px rgba(49,91,86,.18); }
+    .set:focus-visible, .status.open:focus-visible { outline:3px solid #315b56; outline-offset:3px; }
+    .set strong { font-size:.98rem; line-height:1.45; }
+    .set span { font-size:.8rem; color:#53647a; }
+    .set .open-tag { align-self:flex-start; color:#165a43; background:#d8efe4; border-radius:999px; padding:1px 9px; font-weight:700; }
+    .links { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+    .status.open { color:#165a43; background:#e2f4eb; text-decoration:none; font-weight:700; margin-top:0; }
+    .status.open:hover { text-decoration:underline; }
     footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 18px 28px; }
   </style>
 </head>
@@ -35,23 +48,34 @@
     </div>
   </header>
   <main>
-    <p class="intro">学習したい分野を確認してください。問題セットは準備できたものから順次追加します。</p>
+    <p class="intro">学習したい分野を確認してください。分野ごとの問題セットは準備できたものから順次追加します。</p>
+    <section class="review" aria-labelledby="review-title">
+      <h2 id="review-title">2年生復習（治療・核医学ほか）</h2>
+      <p class="sub">後期 国家試験形式 中間試験（全100問）を、分野ごとに20問ずつ5セットに分けました。解説つきで何度でも取り組めます。</p>
+      <div class="sets">
+        <a class="set" href="./y2-review-therapy.html"><span class="open-tag">公開中・20問</span><strong>放射線治療・放射線物理・生物</strong><span>中間試験 問1〜10・71〜75・81〜85</span></a>
+        <a class="set" href="./y2-review-nm.html"><span class="open-tag">公開中・20問</span><strong>核医学・放射化学</strong><span>中間試験 問76〜80・86〜100</span></a>
+        <a class="set" href="./y2-review-imaging1.html"><span class="open-tag">公開中・20問</span><strong>診療画像検査（MRI・超音波）</strong><span>中間試験 問21〜40</span></a>
+        <a class="set" href="./y2-review-imaging2.html"><span class="open-tag">公開中・20問</span><strong>基礎医学・撮影技術（CT・血管造影ほか）</strong><span>中間試験 問41〜60</span></a>
+        <a class="set" href="./y2-review-safety.html"><span class="open-tag">公開中・20問</span><strong>医療安全・放射線安全管理</strong><span>中間試験 問11〜20・61〜70</span></a>
+      </div>
+    </section>
     <div class="grid">
       <section class="card">
         <div><div class="symbol" aria-hidden="true">☢️</div><h2>放射線治療分野</h2><p class="message">放射線治療に関する練習問題</p></div>
-        <span class="status">準備中</span>
+        <div class="links"><a class="status open" href="./y2-review-therapy.html">中間試験復習：放射線治療・放射線物理・生物 →</a></div>
       </section>
       <section class="card">
         <div><div class="symbol" aria-hidden="true">⚛️</div><h2>核医学分野</h2><p class="message">核医学に関する練習問題</p></div>
-        <span class="status">準備中</span>
+        <div class="links"><a class="status open" href="./y2-review-nm.html">中間試験復習：核医学・放射化学 →</a></div>
       </section>
       <section class="card">
         <div><div class="symbol" aria-hidden="true">🩻</div><h2>X線画像技術・基礎医学分野</h2><p class="message">X線画像技術と基礎医学の練習問題</p></div>
-        <span class="status">準備中</span>
+        <div class="links"><a class="status open" href="./y2-review-imaging1.html">中間試験復習：診療画像検査 →</a><a class="status open" href="./y2-review-imaging2.html">中間試験復習：基礎医学・撮影技術 →</a></div>
       </section>
       <section class="card">
         <div><div class="symbol" aria-hidden="true">🛡️</div><h2>医療安全／放射線安全管理分野</h2><p class="message">医療安全と放射線安全管理に関する練習問題</p></div>
-        <span class="status">準備中</span>
+        <div class="links"><a class="status open" href="./y2-review-safety.html">中間試験復習：医療安全・放射線安全管理 →</a></div>
       </section>
     </div>
     <a class="back" href="./index.html">← 学習ポータルに戻る</a>

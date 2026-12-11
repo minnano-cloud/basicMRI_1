@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>放射線治療・放射線物理・生物｜2年生復習（治療・核医学ほか）</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#203047;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#315b56,#4a8a7b);padding:16px 20px;color:#fff}
+.wrap{width:min(1000px,calc(100% - 32px));margin:auto}
+header .wrap{width:min(1000px,100%)}
+h1{margin:2px 0;font-size:clamp(1.3rem,3.5vw,1.9rem);line-height:1.35}
+header .count{font-size:.85rem;opacity:.9;margin-left:.6em;font-weight:400}
+header p{margin:0;font-size:.9rem}
+main{padding:16px 0 40px}
+.back{display:inline-block;color:#2457a7;font-weight:700;text-decoration:none;margin:0 18px 16px 0}
+.back:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #2457a7;outline-offset:4px}
+.instruction{margin:0 0 18px;color:#526276;font-size:.95rem}
+.panel{background:#fff;border:1px solid #dfe7f0;border-radius:16px;padding:24px;margin-bottom:16px}
+.panel h2{font-size:1.1rem;margin:0 0 8px}
+.scope{margin:0 0 6px;font-weight:700}
+.muted{color:#627187;font-size:.9rem}
+.options{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;color:#526276;margin:14px 0 4px}
+.options label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:.88rem;color:#627187}
+.bar{flex:1;height:8px;background:#e4ebf3;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;background:#2457a7;width:0;transition:width .3s}
+.qnum{font-weight:700;color:#2457a7;font-size:.9rem}
+.qtext{font-size:1.1rem;font-weight:700;margin:.2em 0 .9em}
+.multi-note{display:inline-block;font-size:.8rem;font-weight:700;color:#8a5a00;background:#fff4dc;border-radius:99px;padding:1px 10px;margin-bottom:10px}
+.qimg{display:block;max-width:min(100%,420px);height:auto;margin:0 auto 16px;border-radius:10px;cursor:zoom-in}
+.choices{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.choices.imgs{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.choice{width:100%;text-align:left;display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid #dfe7f0;border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s;margin:0}
+.choice:hover:not(:disabled){border-color:#2457a7;background:#eef4fb}
+.choice:disabled{cursor:default}
+.choice .no{flex:none;width:26px;height:26px;border-radius:50%;background:#eef4fb;color:#2457a7;display:grid;place-items:center;font-weight:700;font-size:.85rem;margin-top:1px}
+.choice .body{flex:1;min-width:0}
+.choice img{max-width:100%;height:auto;display:block}
+.choices.imgs .choice{flex-direction:column;align-items:center}
+.choices.tf{grid-template-columns:1fr 1fr}
+.choices.tf .choice{flex-direction:column;align-items:center;text-align:center;padding:14px 8px;font-weight:700}
+.choices.tf .choice .no{display:none}
+.choices.tf .choice .body{font-size:1.05rem}
+.choices.tf .cfb{text-align:left;font-weight:400}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;color:#2457a7;background:#eef4fb;border:1px solid #c9d9ee;border-radius:99px;padding:0 10px;margin-bottom:4px}
+.qtext .stem{font-weight:400;font-size:.9rem;color:#526276;background:#f6f8fb;border-radius:8px;padding:8px 12px;margin:2px 0 10px;line-height:1.65}
+.badge.judge-b{color:#1f7a4f;background:#e8f7ef;border-color:#bfe3cf}
+.qtext .judge{margin-top:2px}
+.rq .stem{font-weight:400;color:#627187;font-size:.88rem}
+.rq .badge{margin:2px 4px 2px 0}
+.qtag{font-weight:400;color:#627187;font-size:.8rem;margin-left:.5em}
+.dots.many .dot{width:28px;height:28px;font-size:.75rem}
+.choice.selected{border-color:#2457a7;background:#eef4fb}
+.choice.selected .no{background:#2457a7;color:#fff}
+.choice.correct{border-color:#1f9d63;background:#e8f7ef}
+.choice.correct .no{background:#1f9d63;color:#fff}
+.choice.wrong{border-color:#c94040;background:#fdeeee}
+.choice.wrong .no{background:#c94040;color:#fff}
+.choice.missed{border-style:dashed;border-color:#1f9d63}
+.cfb{display:none;margin-top:6px;font-size:.88rem;color:#526276;border-top:1px dashed #d5dee8;padding-top:6px}
+.answered .cfb{display:block}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid #dfe7f0;background:#fff;color:#526276;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;padding:0;margin:0}
+.dot.ok{background:#1f9d63;border-color:#1f9d63;color:#fff}
+.dot.ng{background:#c94040;border-color:#c94040;color:#fff}
+.dot.cur{outline:3px solid #2457a7;outline-offset:2px}
+.exp-box{font-weight:400;color:#203047;margin-top:6px;line-height:1.75}
+.notice{margin-top:16px;border-radius:12px;padding:14px 16px;background:#fff4dc;color:#6b4a00;font-weight:700}
+.notice[hidden]{display:none}
+.actions .left{margin-right:auto}
+.tag.na{background:#eef1f5;color:#627187}
+.verdict{display:none;margin-top:16px;border-radius:12px;padding:12px 16px;font-weight:700}
+.verdict.show{display:block}
+.verdict.ok{background:#e8f7ef;color:#1f7a4f}
+.verdict.ng{background:#fdeeee;color:#a12f2f}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:1px solid #2457a7;background:#2457a7;color:#fff;border-radius:8px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.btn.ghost{background:#fff;color:#2457a7}
+.btn[hidden],.actions[hidden]{display:none}
+.next-set{background:#1f9d63;border-color:#1f9d63;text-decoration:none;display:inline-block}
+.score{font-size:2.6rem;font-weight:800;color:#2457a7;margin:.1em 0;line-height:1.3}
+.score small{font-size:1rem;color:#627187;font-weight:600}
+.passmsg{font-weight:700}
+.passmsg.ok{color:#1f7a4f}.passmsg.ng{color:#a12f2f}
+.review-item{border-top:1px solid #e4ebf3;padding:14px 0}
+.review-item:first-of-type{border-top:none}
+.rq{font-weight:700}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.tag.ok{background:#e8f7ef;color:#1f7a4f}.tag.ng{background:#fdeeee;color:#a12f2f}
+.ans{font-size:.92rem;margin:.3em 0}
+.ans img{height:2.2em;width:auto;vertical-align:middle;margin:0 2px}
+.exp{font-size:.88rem;color:#526276;margin:.2em 0 0;padding-left:1em}
+.zoom{position:fixed;inset:0;background:rgba(10,20,35,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
+.zoom.show{display:flex}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+footer{text-align:center;color:#627187;font-size:.8rem;padding:0 16px 24px}
+@media(max-width:600px){.panel{padding:16px}header{padding:10px 16px}header p{font-size:.75rem}h1{font-size:1.2rem}main{padding:10px 0 32px}.back{margin:0 14px 8px 0;font-size:.9rem}.instruction{font-size:.85rem;margin-bottom:12px;line-height:1.6}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p>2年生復習（治療・核医学ほか）／ 後期中間試験</p><h1>放射線治療・放射線物理・生物<span class="count">全20問</span></h1></div></header>
+<main class="wrap">
+  <nav aria-label="戻る"><a class="back" href="./year2.html">← 2年向けの問題集一覧へ</a><a class="back" href="./portal.html">学習ポータルにもどる</a></nav>
+  <p class="instruction">各問題に解答して正誤と解説を確認しましょう。正解だと思う選択肢をタップまたはクリックするとすぐに解答が表示されます。「スキップ」で後回しにしたり、上の番号から好きな問題に移動したりできます。最後に合計得点を確認でき、何度でも取り組めます。</p>
+
+  <section class="panel" id="start">
+    <p class="scope">放射線治療技術学・放射線物理学・放射線生物学</p>
+    <p class="muted">全20問 ／ 目標：60%以上の正解 ／ 令和8年度 2年後期 国家試験形式 中間試験より（問題番号は試験の番号です）</p>
+    
+    <div class="options">
+      <label><input type="checkbox" id="optShuffleQ" checked> 問題の順番をシャッフル</label>
+      <label><input type="checkbox" id="optShuffleC" checked> 選択肢をシャッフル</label>
+    </div>
+    <p class="muted" id="bestStart"></p>
+    <div class="actions"><button class="btn" id="btnStart">開始</button></div>
+  </section>
+
+  <section class="panel" id="quiz" hidden>
+    <div class="progress"><span id="progText"></span><div class="bar"><span id="progBar"></span></div><span id="scoreNow"></span></div>
+    <ul class="dots" id="dots" aria-label="問題一覧（押すとその問題へ移動）"></ul>
+    <div class="qnum" id="qnum"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="multiNote"></div>
+    <div id="qimgWrap"></div>
+    <ul class="choices" id="choices"></ul>
+    <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+    <div class="notice" id="notice" hidden>
+      <div id="noticeText"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnToUnanswered">未回答の問題へ</button>
+        <button class="btn" id="btnFinishAnyway">このまま結果を表示</button>
+      </div>
+    </div>
+    <div class="actions" id="navActions">
+      <button class="btn ghost left" id="btnPrev">← 前へ</button>
+      <button class="btn ghost" id="btnSkip" hidden>スキップ</button>
+      <button class="btn" id="btnCheck" hidden disabled>解答</button>
+      <button class="btn" id="btnNext" hidden>次へ →</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="panel">
+      <h2>結果</h2>
+      <div class="score" id="scoreBig"></div>
+      <div class="passmsg" id="passMsg"></div>
+      <div class="muted" id="bestResult"></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnRetryWrong">間違えた問題だけ解き直す</button>
+        <button class="btn" id="btnRetryAll">もう一度挑戦</button>
+        <a class="btn next-set" id="btnNextSet" hidden></a>
+      </div>
+    </div>
+    <div class="panel"><h2>ふりかえり</h2><div id="review"></div></div>
+  </section>
+</main>
+<footer>放射線技術学 学習ポータル</footer>
+<div class="zoom" id="zoom"><img alt="拡大画像" id="zoomImg"></div>
+
+<script>
+/* ===== 問題データ =====
+   q: 問題文 / img: 問題の画像(任意)
+   exp: 解答後に表示するまとめの解説(任意)
+   choices: t=選択肢の文, img=選択肢の画像, ok=正解ならtrue, fb=選択肢ごとの解説(任意)
+   正解(ok:true)を2つ以上にすると「2つ選べ」形式になります。 */
+const QUESTIONS = [
+  {
+    "q": "次のうち、TNM分類が適応されないのはどれか。2つ選べ。",
+    "tag": "中間試験 問題1",
+    "exp": "TNM分類は固形がんの進展度（T：原発巣、N：リンパ節、M：遠隔転移）を表す。血液のがんである多発性骨髄腫や、良性腫瘍が多い下垂体腺腫には適用されない。膵臓癌・舌癌・小細胞肺癌は固形がんなので適用される。",
+    "choices": [
+      {
+        "t": "多発性骨髄腫",
+        "ok": true
+      },
+      {
+        "t": "膵臓癌",
+        "ok": false
+      },
+      {
+        "t": "舌癌",
+        "ok": false
+      },
+      {
+        "t": "下垂体腺腫",
+        "ok": true
+      },
+      {
+        "t": "小細胞肺癌",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "TNM分類について正しいものを選べ。",
+    "tag": "中間試験 問題2",
+    "exp": "cTNM（clinical）は治療開始前の臨床的分類。pTNM（pathological）は術後の病理学的分類なので「術前」は誤り。迷う場合は軽いほう（T2）に分類するのが原則。遠隔転移（M1）があれば原発巣の大きさにかかわらずStageⅣ。病期は治療法の選択に直結する。",
+    "choices": [
+      {
+        "t": "cTNMは治療開始前の臨床的分類である。",
+        "ok": true
+      },
+      {
+        "t": "pTNMは術前の病理学的分類である。",
+        "ok": false
+      },
+      {
+        "t": "T2かT3か疑わしい場合、最悪を想定してT3とすべきである。",
+        "ok": false
+      },
+      {
+        "t": "遠隔転移がある場合、原発巣が２㎝以下であればStageⅣにはならない。",
+        "ok": false
+      },
+      {
+        "t": "がんの進展度をあらわすもので、治療法の選択にはかかわらない。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "PSについて正しいものを選べ。",
+    "tag": "中間試験 問題3",
+    "exp": "PS（ECOG Performance Status）：0＝無症状で発病前と同様に活動できる／1＝軽度の症状、歩行・軽作業は可能／2＝歩行や身の回りのことはできるが作業は不可、日中の50％以上は起きている／3＝身の回りのことが限られ、日中の50％以上をベッドか椅子で過ごす／4＝まったく動けず、終日ベッドか椅子。",
+    "choices": [
+      {
+        "t": "score4は日常生活に問題のない者である。",
+        "ok": false
+      },
+      {
+        "t": "score3は日中の50％以上をベッドか椅子で過ごし、限られた身の回りのことしかできない。",
+        "ok": true
+      },
+      {
+        "t": "score2は日中の50％以上をベッドか椅子で過ごし、自身の身の回りのことはすべてできる。",
+        "ok": false
+      },
+      {
+        "t": "score1は日常生活に問題のない者である。",
+        "ok": false
+      },
+      {
+        "t": "score0は歩行可能だが、軽作業ができない。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線治療の特徴で誤っているのはどれか。",
+    "tag": "中間試験 問題4",
+    "exp": "放射線治療は、臓器の形態だけでなく機能も温存できるのが大きな特徴（例：喉頭がんで声が残せる）。局所治療であること、高齢者や合併症のある人にも行えること、ケロイドなど一部の良性疾患にも適応があることも特徴。妊婦は原則として禁忌。",
+    "choices": [
+      {
+        "t": "臓器の形は温存できるが、機能は温存できない。",
+        "ok": true
+      },
+      {
+        "t": "局所治療ができる。",
+        "ok": false
+      },
+      {
+        "t": "妊婦への放射線治療は禁忌である。",
+        "ok": false
+      },
+      {
+        "t": "高齢者でも治療可能。",
+        "ok": false
+      },
+      {
+        "t": "良性腫瘍にも適応できることがある。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線治療に伴う有害事象を考慮する場合、照射される最大線量よりも「照射される体積」が重要となる並列臓器はどれか。2つ選べ。",
+    "tag": "中間試験 問題5",
+    "exp": "並列臓器（肺・肝臓・腎臓など）は、一部が障害されても残りの部分で機能を補えるため、照射される体積（V20など）が重要になる。直列臓器（脊髄・腸管など）は、どこか1か所でも障害されると全体の機能が失われるため、最大線量が重要になる。",
+    "choices": [
+      {
+        "t": "脊髄",
+        "ok": false
+      },
+      {
+        "t": "肺門",
+        "ok": false
+      },
+      {
+        "t": "肺",
+        "ok": true
+      },
+      {
+        "t": "肝臓",
+        "ok": true
+      },
+      {
+        "t": "腸管",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "高エネルギーX線に対する放射線感受性がもっとも低い腫瘍はどれか。",
+    "tag": "中間試験 問題6",
+    "exp": "悪性黒色腫は放射線抵抗性の代表。精上皮腫（セミノーマ）・悪性リンパ腫・小細胞癌は感受性が高く、子宮頸部扁平上皮癌は中等度の感受性。",
+    "choices": [
+      {
+        "t": "子宮頸部扁平上皮癌",
+        "ok": false
+      },
+      {
+        "t": "精上皮腫",
+        "ok": false
+      },
+      {
+        "t": "悪性黒色腫",
+        "ok": true
+      },
+      {
+        "t": "小細胞癌",
+        "ok": false
+      },
+      {
+        "t": "悪性リンパ腫",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "治療可能比を高める効果があるのはどれか。",
+    "tag": "中間試験 問題7",
+    "exp": "治療可能比（TR）＝正常組織の耐容線量 ÷ 腫瘍の致死線量。強度変調放射線治療（IMRT）は正常組織の線量を下げられるので、TRを高める。総線量や1回線量の増加・分割回数の減少は正常組織の障害を増やし、TRを下げる方向にはたらく。",
+    "choices": [
+      {
+        "t": "総線量の増加",
+        "ok": false
+      },
+      {
+        "t": "ファントムによるシミュレーション",
+        "ok": false
+      },
+      {
+        "t": "強度変調放射線治療の使用",
+        "ok": true
+      },
+      {
+        "t": "1回線量の増加",
+        "ok": false
+      },
+      {
+        "t": "分割回数の減少",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "CTVについて正しいのはどれか。",
+    "tag": "中間試験 問題8",
+    "exp": "GTV＝肉眼的腫瘍体積。CTV＝GTV＋顕微鏡的な進展が疑われる範囲。ITV＝CTV＋呼吸などの体内の動き（IM）。PTV＝ITV＋位置合わせ誤差（SM）。",
+    "choices": [
+      {
+        "t": "肉眼的に観察できる腫瘍の体積。",
+        "ok": false
+      },
+      {
+        "t": "肉眼的に観察できる腫瘍と、体内の生理的な動きを加えた体積。",
+        "ok": false
+      },
+      {
+        "t": "肉眼的に観察できる腫瘍と、臨床的に腫瘍の進展が疑わしい部分を含む体積。",
+        "ok": true
+      },
+      {
+        "t": "肉眼的に観察できる腫瘍と、治療のポジショニングなどによるマージンを含む体積。",
+        "ok": false
+      },
+      {
+        "t": "肉眼的に観察できる腫瘍から、壊死していると推察される部分を除いた体積。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "DVHについて正しいのはどれか。",
+    "tag": "中間試験 問題9",
+    "exp": "DVH（線量体積ヒストグラム）は線量と「体積」の関係を表し、積分型（累積型）と微分型がある。複数の治療計画の比較に有用。V₂₀＝20 Gy以上照射される体積の割合、D₉₅＝体積の95％に照射される線量。",
+    "choices": [
+      {
+        "t": "線量と面積の関係をあらわす。",
+        "ok": false
+      },
+      {
+        "t": "積分型と複素数型がある。",
+        "ok": false
+      },
+      {
+        "t": "複数の治療計画の比較に有用である。",
+        "ok": true
+      },
+      {
+        "t": "V₂₀とは体積の20％に照射される線量をあらわす。",
+        "ok": false
+      },
+      {
+        "t": "D₉₅とは95％の表面積に照射される線量をあらわす。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "図のDVHについて正しいのはどれか。",
+    "tag": "中間試験 問題10",
+    "img": "./images/y2mid-q10-dvh.jpg",
+    "exp": "Vₓ＝x Gy以上照射される体積の割合、Dₓ＝体積のx％に照射される線量。図ではOARの20 Gyの位置の体積が14％なので、V₂₀＝14％が正しい。PTVのD₉₅は53 Gy、OARのV₁₆は約20％、V₅は約53％。",
+    "choices": [
+      {
+        "t": "PTVのV₉₅は53Gyである。",
+        "ok": false
+      },
+      {
+        "t": "PTVのD₅₃は95％である。",
+        "ok": false
+      },
+      {
+        "t": "OARのV₂₀は14％である。",
+        "ok": true
+      },
+      {
+        "t": "OARのV₁₆は14％である。",
+        "ok": false
+      },
+      {
+        "t": "OARのV₅は１４％である。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "光電効果について誤っているものはどれか。",
+    "tag": "中間試験 問題71",
+    "exp": "光電効果では入射光子が消滅し、光電子が放出される。空いた軌道に電子が移るときに発生するのは特性X線（またはオージェ電子）で、制動X線ではない。光子の粒子性を示す現象で、K吸収端などがみられる。",
+    "choices": [
+      {
+        "t": "入射光子は消滅する。",
+        "ok": false
+      },
+      {
+        "t": "光電効果により制動X線が発生する。",
+        "ok": true
+      },
+      {
+        "t": "光子の粒子性を示す現象である。",
+        "ok": false
+      },
+      {
+        "t": "発生する光電子は単一エネルギースペクトルを示す。",
+        "ok": false
+      },
+      {
+        "t": "特定のエネルギー領域で発生確率が上昇する吸収端が見られる。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "コンプトン効果について誤っているものはどれか。",
+    "tag": "中間試験 問題72",
+    "exp": "コンプトン効果では、散乱光子は入射光子より波長が長くなる（エネルギーが低くなる）。後方に散乱する光子ほどエネルギーは低く、反跳電子は90°以上後方には飛ばない。",
+    "choices": [
+      {
+        "t": "後方に散乱する光子ほど低エネルギーである。",
+        "ok": false
+      },
+      {
+        "t": "前方に発生した反跳電子ほど高エネルギーである。",
+        "ok": false
+      },
+      {
+        "t": "散乱光子の波長は入射光子の波長より短くなる。",
+        "ok": true
+      },
+      {
+        "t": "光子の粒子性を示す現象である。",
+        "ok": false
+      },
+      {
+        "t": "反跳電子の散乱角は90°以上後方にはならない。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "エネルギーが2.48MeVの電磁波の波長[m]はおよそいくらか。<br>ただし、1[MeV]=1.6×10⁻¹³[J]、プランク定数6.6×10⁻³⁴[J・s]、真空中の光速度c=3.0×10⁸[m/s]とする。",
+    "tag": "中間試験 問題73",
+    "exp": "λ ＝ hc / E ＝ (6.6×10⁻³⁴ × 3.0×10⁸) ÷ (2.48 × 1.6×10⁻¹³) ≒ 1.98×10⁻²⁵ ÷ 3.97×10⁻¹³ ≒ 5×10⁻¹³ m。",
+    "choices": [
+      {
+        "t": "2×10⁻¹¹",
+        "ok": false
+      },
+      {
+        "t": "2×10⁻¹²",
+        "ok": false
+      },
+      {
+        "t": "2×10⁻¹³",
+        "ok": false
+      },
+      {
+        "t": "5×10⁻¹²",
+        "ok": false
+      },
+      {
+        "t": "5×10⁻¹³",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "q": "炭素イオン線の質量衝突阻止能は、同一エネルギーの重陽子線の何倍か。",
+    "tag": "中間試験 問題74",
+    "exp": "衝突阻止能は（粒子の電荷）² ÷（速度）² に比例する。同じエネルギーなら速度² は質量に反比例するので、衝突阻止能 ∝ z² × M。炭素イオン（z＝6、質量12）÷重陽子（z＝1、質量2）＝ 36 × 6 ＝ 216倍。",
+    "choices": [
+      {
+        "t": "3倍",
+        "ok": false
+      },
+      {
+        "t": "6倍",
+        "ok": false
+      },
+      {
+        "t": "12倍",
+        "ok": false
+      },
+      {
+        "t": "216倍",
+        "ok": true
+      },
+      {
+        "t": "432倍",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "次のうち正しい説明はどれか。",
+    "tag": "中間試験 問題75",
+    "exp": "ガイガー・ヌッタルの法則は、α線のエネルギーが大きいほど半減期が短いという関係を表す。デュエン・ハントの法則＝制動X線の最短波長と管電圧の関係、クラマースの式＝制動X線の強度分布、モーズレーの法則＝特性X線の振動数と原子番号の関係、ド・ブロイの式＝物質波の波長。",
+    "choices": [
+      {
+        "t": "デュエン・ハントの法則 ― 特性X線の振動数と物質原子番号の関係式",
+        "ok": false
+      },
+      {
+        "t": "クラマースの式 ― 物質波の波長を導出する式",
+        "ok": false
+      },
+      {
+        "t": "モーズレーの法則 ― 制動X線の強度分布を近似的に表す式",
+        "ok": false
+      },
+      {
+        "t": "ガイガー・ヌッタルの法則 ― α線のエネルギーと半減期の関係に関する法則",
+        "ok": true
+      },
+      {
+        "t": "ド・ブロイの式 ― 電磁波のエネルギーと波長の関係式",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "確率的影響で正しいのはどれか。",
+    "tag": "中間試験 問題81",
+    "exp": "確率的影響（発がん・遺伝的影響）にはしきい値がないとされ、線量が増えると発生確率が増える（重篤度は線量によらない）。白内障は確定的影響。",
+    "choices": [
+      {
+        "t": "しきい値をもつ。",
+        "ok": false
+      },
+      {
+        "t": "被ばく線量が大きいほど、症状の重篤度が高くなる。",
+        "ok": false
+      },
+      {
+        "t": "被ばく線量が大きいほど、症状が発生するまでの期間が短くなる。",
+        "ok": false
+      },
+      {
+        "t": "被ばくにより発がんのリスクが増加する。",
+        "ok": true
+      },
+      {
+        "t": "確率的影響の代表的疾患に白内障がある。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線感受性が最も低いのはどれか。",
+    "tag": "中間試験 問題82",
+    "exp": "ベルゴニー・トリボンドーの法則により、分裂しない心筋細胞は感受性が低い。リンパ球・骨髄細胞・クリプト細胞・精原細胞は感受性が高い。",
+    "choices": [
+      {
+        "t": "心筋細胞",
+        "ok": true
+      },
+      {
+        "t": "リンパ球",
+        "ok": false
+      },
+      {
+        "t": "骨髄細胞",
+        "ok": false
+      },
+      {
+        "t": "クリプト細胞",
+        "ok": false
+      },
+      {
+        "t": "精原細胞",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "高LET放射線の特徴で正しいのはどれか。",
+    "tag": "中間試験 問題83",
+    "exp": "高LET放射線はRBEが大きい。一方、OER・線量率効果・放射線増感剤や防護剤の効果は小さい。",
+    "choices": [
+      {
+        "t": "放射線増感剤の効果は大きい。",
+        "ok": false
+      },
+      {
+        "t": "放射線防護剤の効果は大きい。",
+        "ok": false
+      },
+      {
+        "t": "OERが大きい。",
+        "ok": false
+      },
+      {
+        "t": "RBEが大きい。",
+        "ok": true
+      },
+      {
+        "t": "線量率効果が大きい。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "LQモデルのα/β値について誤っているのはどれか。",
+    "tag": "中間試験 問題84",
+    "exp": "α/β値は、腫瘍や早期反応組織（分裂の盛んな細胞）では大きく（約10 Gy）、晩期反応組織（非分裂細胞）では小さい（約3 Gy）。α/β値が小さいほど分割の影響を受けやすい。",
+    "choices": [
+      {
+        "t": "腫瘍細胞のα/β値は大きい。",
+        "ok": false
+      },
+      {
+        "t": "非分裂細胞のα/β値は大きい。",
+        "ok": true
+      },
+      {
+        "t": "早期反応系正常組織のα/β値は大きい。",
+        "ok": false
+      },
+      {
+        "t": "晩発反応系正常組織のα/β値は小さい。",
+        "ok": false
+      },
+      {
+        "t": "α/β値が小さいほど、線量分割による影響が大きい。",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "q": "放射線による遺伝的影響について正しいのはどれか。",
+    "tag": "中間試験 問題85",
+    "exp": "ヒトの遺伝的影響のリスクは間接法（倍加線量法）で推定する。倍加線量は遺伝的な突然変異の自然発生率を2倍にする線量で、ヒトでは1 Gyとされる。倍加線量が大きいほど感受性は低い。広島・長崎の被爆者で遺伝的影響は確認されていない。",
+    "choices": [
+      {
+        "t": "倍加線量とは、特定のがんの発生率を倍にするのに必要となる線量を言う。",
+        "ok": false
+      },
+      {
+        "t": "倍加線量が大きければ、感受性は高い。",
+        "ok": false
+      },
+      {
+        "t": "ヒトの遺伝的影響におけるリスクは間接法で求める。",
+        "ok": true
+      },
+      {
+        "t": "ヒトの遺伝的影響を考える上での倍加線量は100mGyとされている。",
+        "ok": false
+      },
+      {
+        "t": "ヒトにおいて、放射線被ばくによる遺伝病は広島・長崎の被爆者で確認されている。",
+        "ok": false
+      }
+    ]
+  }
+];
+const PASS = 60;
+/* 結果画面の「次の問題に進む」ボタンのリンク先（不要なら null） */
+const NEXT_SET = {"url": "./y2-review-nm.html", "label": "核医学・放射化学"};
+const STORAGE_KEY = "quiz-y2review-therapy-best";
+
+/* ===== 動作部分（通常は編集不要） ===== */
+const $ = id => document.getElementById(id);
+let order=[], pos=0, state=[], corder=[], selected=new Set();
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getBest(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY));}catch(e){return null;}}
+function setBest(v){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(v));}catch(e){}}
+function showBest(el){const b=getBest();el.textContent=b?`これまでの最高記録：${b.score} / ${b.total}問（${b.date}）`:"";}
+function choiceHTML(c){return c.img?`<img src="${c.img}" alt="${c.t||"選択肢の画像"}">`:(c.t||"");}
+function correctIdx(q){return q.choices.map((c,i)=>c.ok?i:-1).filter(i=>i>=0);}
+function nCorrect(){return state.filter(s=>s&&s.ok).length;}
+function nAnswered(){return state.filter(Boolean).length;}
+
+function start(list){
+  const base=list||QUESTIONS.map((_,i)=>i);
+  order=$("optShuffleQ").checked?shuffle(base):base;
+  const sc=$("optShuffleC").checked;
+  corder=order.map(qi=>{const ix=QUESTIONS[qi].choices.map((_,i)=>i);return (sc&&!QUESTIONS[qi].tf)?shuffle(ix):ix;});
+  state=order.map(()=>null);pos=0;
+  $("start").hidden=true;$("result").hidden=true;$("quiz").hidden=false;
+  render();toQuizTop();
+}
+
+function renderDots(){
+  const ul=$("dots");ul.innerHTML="";ul.className="dots"+(order.length>12?" many":"");
+  order.forEach((_,i)=>{
+    const li=document.createElement("li"),b=document.createElement("button");
+    b.className="dot"+(state[i]?(state[i].ok?" ok":" ng"):"")+(i===pos?" cur":"");
+    b.textContent=i+1;b.title=state[i]?(state[i].ok?"正解":"不正解"):"未回答";
+    b.setAttribute("aria-label",`問題${i+1}（${b.title}）`);
+    b.addEventListener("click",()=>go(i));
+    li.appendChild(b);ul.appendChild(li);
+  });
+}
+
+function render(){
+  const q=QUESTIONS[order[pos]], st=state[pos], multi=correctIdx(q).length>1;
+  selected=new Set();
+  $("notice").hidden=true;$("navActions").hidden=false;
+  $("progText").textContent=`${pos+1} / ${order.length}`;
+  $("progBar").style.width=(nAnswered()/order.length*100)+"%";
+  $("scoreNow").textContent=`正解 ${nCorrect()}`;
+  renderDots();
+  $("qnum").innerHTML=`問題 ${pos+1}`+(q.tag?`<span class="qtag">${q.tag}</span>`:"");
+  $("qtext").innerHTML=q.q;
+  $("multiNote").innerHTML=multi?`<span class="multi-note">${correctIdx(q).length}つ選んでから「解答」を押してください</span>`:"";
+  $("qimgWrap").innerHTML=q.img?`<img class="qimg" src="${q.img}" alt="問題の画像（タップで拡大）">`:"";
+  const ul=$("choices");ul.innerHTML="";ul.className="choices"+(q.choices.some(c=>c.img)?" imgs":"")+(q.tf?" tf":"");
+  corder[pos].forEach((orig,n)=>{
+    const c=q.choices[orig],li=document.createElement("li"),b=document.createElement("button");
+    b.className="choice";b.dataset.orig=orig;
+    b.innerHTML=`<span class="no">${n+1}</span><span class="body">${choiceHTML(c)}${c.fb?`<span class="cfb">${c.fb}</span>`:""}</span>`;
+    b.addEventListener("click",()=>multi?toggle(orig,b,q):answer(new Set([orig])));
+    li.appendChild(b);ul.appendChild(li);
+  });
+  $("verdict").className="verdict";
+  if(st)showAnswered(q,st);
+  $("btnPrev").disabled=pos===0;
+  $("btnSkip").hidden=!!st;
+  $("btnCheck").hidden=!multi||!!st;$("btnCheck").disabled=true;
+  $("btnNext").hidden=!st;
+  $("btnNext").textContent=pos===order.length-1?"結果を表示":"次へ →";
+}
+
+function showAnswered(q,st){
+  $("choices").classList.add("answered");
+  document.querySelectorAll(".choice").forEach(b=>{
+    b.disabled=true;
+    const o=Number(b.dataset.orig);
+    if(q.choices[o].ok)b.classList.add("correct",...(st.chosen.includes(o)?[]:["missed"]));
+    else if(st.chosen.includes(o))b.classList.add("wrong");
+  });
+  const v=$("verdict");
+  v.className="verdict show "+(st.ok?"ok":"ng");
+  v.innerHTML=(st.ok?"正解！":"不正解… 緑の枠が正解です。")+(q.exp?`<div class="exp-box">${q.exp}</div>`:"");
+}
+
+function toggle(orig,b,q){
+  if(selected.has(orig)){selected.delete(orig);b.classList.remove("selected");}
+  else{selected.add(orig);b.classList.add("selected");}
+  $("btnCheck").disabled=selected.size!==correctIdx(q).length;
+}
+
+function answer(chosen){
+  const q=QUESTIONS[order[pos]],ans=correctIdx(q);
+  const ok=chosen.size===ans.length&&ans.every(i=>chosen.has(i));
+  state[pos]={chosen:[...chosen],ok};
+  render();
+  $("btnNext").focus({preventScroll:true});
+}
+
+function toQuizTop(){$("quiz").scrollIntoView({behavior:"smooth",block:"start"});}
+function go(i){pos=i;render();toQuizTop();}
+function next(){
+  if(pos<order.length-1){go(pos+1);return;}
+  endCheck();
+}
+function skip(){
+  const un=state.map((s,i)=>s?-1:i).filter(i=>i>=0&&i!==pos);
+  const after=un.find(i=>i>pos);
+  if(pos<order.length-1)go(pos+1);
+  else if(un.length)go(after!==undefined?after:un[0]);
+  else endCheck();
+}
+function endCheck(){
+  const un=state.filter(s=>!s).length;
+  if(!un){finish();return;}
+  $("noticeText").textContent=`未回答の問題が ${un} 問あります。未回答の問題は「不正解」として集計されます。`;
+  $("notice").hidden=false;$("navActions").hidden=true;
+  $("notice").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function finish(){
+  $("quiz").hidden=true;$("result").hidden=false;
+  const correct=nCorrect();
+  $("scoreBig").innerHTML=`${correct}<small> / ${order.length}問</small>`;
+  const full=order.length===QUESTIONS.length,pm=$("passMsg");
+  if(full){
+    const pass=correct/order.length*100>=PASS;
+    pm.className="passmsg "+(pass?"ok":"ng");
+    pm.textContent=pass?`目標（${PASS}%）達成！`:`目標（${PASS}%）まであと少し。解説を見直してもう一度挑戦しよう。`;
+    const b=getBest();
+    if(!b||correct>b.score){const d=new Date();setBest({score:correct,total:order.length,date:`${d.getMonth()+1}/${d.getDate()}`});}
+  }else pm.textContent="";
+  showBest($("bestResult"));
+  $("btnRetryWrong").hidden=!state.some(s=>!s||!s.ok);
+  const rv=$("review");rv.innerHTML="";
+  order.forEach((qi,n)=>{
+    const q=QUESTIONS[qi],st=state[n],ans=correctIdx(q);
+    const fmt=list=>list.map(i=>choiceHTML(q.choices[i])).join("、");
+    const tag=!st?`<span class="tag na">未回答</span>`:`<span class="tag ${st.ok?"ok":"ng"}">${st.ok?"正解":"不正解"}</span>`;
+    const line=!st?`正解：${fmt(ans)}`:st.ok?`正解：${fmt(ans)}`:`あなたの解答：${fmt(st.chosen)} ／ 正解：${fmt(ans)}`;
+    let fbs=q.exp?`<p class="exp">${q.exp}</p>`:"";
+    q.choices.forEach((c,i)=>{ if(c.fb&&!c.ok&&st&&st.chosen.includes(i)) fbs+=`<p class="exp">✗ ${c.fb}</p>`;
+                               if(c.fb&&c.ok&&!q.exp) fbs+=`<p class="exp">✓ ${c.fb}</p>`; });
+    const div=document.createElement("div");div.className="review-item";
+    div.innerHTML=`<div class="rq">${tag}問題${n+1}　${q.q}</div><div class="ans">${line}</div>${fbs}`;
+    rv.appendChild(div);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("btnStart").addEventListener("click",()=>start());
+$("btnCheck").addEventListener("click",()=>answer(selected));
+$("btnNext").addEventListener("click",next);
+$("btnPrev").addEventListener("click",()=>{if(pos>0)go(pos-1);});
+$("btnSkip").addEventListener("click",skip);
+$("btnToUnanswered").addEventListener("click",()=>go(state.findIndex(s=>!s)));
+$("btnFinishAnyway").addEventListener("click",finish);
+$("btnRetryAll").addEventListener("click",()=>start());
+$("btnRetryWrong").addEventListener("click",()=>start(order.filter((qi,i)=>!state[i]||!state[i].ok)));
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("qimg")){$("zoomImg").src=e.target.src;$("zoom").classList.add("show");}
+  else if(e.target.closest("#zoom"))$("zoom").classList.remove("show");
+});
+showBest($("bestStart"));
+if(NEXT_SET){const a=$("btnNextSet");a.href=NEXT_SET.url;a.textContent=`次の問題に進む（${NEXT_SET.label}）→`;a.hidden=false;}
+</script>
+</body>
+</html>
