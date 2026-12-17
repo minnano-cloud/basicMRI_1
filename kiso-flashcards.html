@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>基礎医学大要 1問1答 フラッシュカード｜国試対策</title>
+<link rel="icon" href="./learning-entry-assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0b1620);--ink:light-dark(#122130,#e8eef4);--sub:light-dark(#4d6072,#a5b6c6);--band:#0f3b5f;--card:light-dark(#ffffff,#13263a);--line:light-dark(#d6e0e9,#24405a);--acc:#ff6a4d;--ok:light-dark(#1f7a5a,#5fd3a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,.q,.a{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding-block:clamp(18px,3vw,36px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1000px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+header .back{display:inline-block;color:#cfe0ee;text-decoration:none;font-size:14px;margin-bottom:12px}header .back:hover{text-decoration:underline}header .back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:900}
+header p{margin:10px 0 0;color:#cfe0ee;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px}
+.stats b{font-size:26px;font-family:"Zen Kaku Gothic New",sans-serif;display:block;line-height:1.1}
+.stats span{font-size:13px;color:#cfe0ee}
+</style>
+<header class="band"><div class="wrap">
+<a class="back" href="./portal.html">← 学習ポータルに戻る</a>
+<h1>基礎医学大要<br>1問1答 フラッシュカード</h1>
+<p>2014〜2025年の国試過去問（基礎医学大要）から作ったカードです。年号は出題年、★は2回以上出題されたテーマです。</p>
+<div class="stats"><div><b id="sAll">–</b><span>カード総数</span></div><div><b id="sShow">–</b><span>いまの対象</span></div><div><b id="sKnown">–</b><span>覚えた</span></div></div>
+</div></header>
+
+<style>
+.ctl{background:var(--card);border-bottom:1px solid var(--line)}
+.ctl .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl select{min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);max-width:100%}
+.tg{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;background:var(--bg)}
+.tg input{width:18px;height:18px;accent-color:var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-inline-start:auto}
+.seg button{min-height:44px;padding:0 16px;border:0;background:var(--bg);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--band);color:#fff}
+</style>
+<div class="ctl band" style="padding-block:12px"><div class="wrap">
+<label for="fField" style="position:absolute;left:-9999px">分野</label>
+<select id="fField"></select>
+<label class="tg"><input type="checkbox" id="fFreq">★頻出のみ</label>
+<label class="tg"><input type="checkbox" id="fTodo">覚えていないものだけ</label>
+<div class="seg" role="group" aria-label="表示"><button id="mCard" aria-pressed="true">カード</button><button id="mList" aria-pressed="false">一覧</button></div>
+</div></div>
+
+<style>
+#cardView .wrap{display:grid;gap:16px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--sub);font-size:14px;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:clamp(300px,46vh,440px);padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;cursor:pointer;box-shadow:0 10px 30px light-dark(rgba(15,59,95,.10),rgba(0,0,0,.35));position:relative}
+.card .tag{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.card .tag em{font-style:normal;background:light-dark(#e6eef5,#1c3550);border-radius:6px;padding:2px 8px}
+.card .tag .st{color:var(--acc);font-weight:700}
+.q{font-size:clamp(22px,3.4vw,32px);line-height:1.35;font-weight:700;margin:auto 0 0;padding-top:18px}
+.ans{border-top:2px dashed var(--line);margin-top:22px;padding-top:18px;margin-bottom:auto}
+.a{font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--acc);line-height:1.4}
+.hint{margin-top:auto;padding-top:18px;color:var(--sub);font-size:14px}
+.card.done::after{content:"覚えた";position:absolute;top:16px;right:18px;font-size:13px;color:var(--ok);font-weight:700}
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.btns button{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:16px;font-weight:500}
+.btns .go{background:var(--band);color:#fff;border-color:var(--band)}
+.btns .ok{background:var(--acc);color:#fff;border-color:var(--acc)}
+.keys{font-size:13px;color:var(--sub);text-align:center}
+.empty{padding:40px;text-align:center;color:var(--sub)}
+@media(max-width:560px){.btns{grid-template-columns:repeat(2,minmax(0,1fr))}.keys{display:none}}
+</style>
+<main id="cardView" class="band"><div class="wrap">
+<div class="meta"><span id="pos">–</span><button id="shuf" class="tg" style="min-height:36px">シャッフル</button></div>
+<div class="bar"><i id="prog"></i></div>
+<div id="card" class="card" tabindex="0" role="button" aria-label="カードをめくる"></div>
+<div class="btns"><button id="bPrev">前へ</button><button id="bAgain">もう一度</button><button id="bOk" class="ok">覚えた</button><button id="bNext" class="go">次へ</button></div>
+<div class="keys">スペース：めくる　←→：前後　K：覚えた　J：もう一度</div>
+</div></main>
+
+<style>
+#listView{display:none}
+#listView .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#listView h2{margin:0;font-size:24px}
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--sub);font-weight:500}
+.tbl td:nth-child(1){color:var(--sub);font-size:13px;white-space:nowrap}
+.tbl td:nth-child(3){font-weight:700;color:var(--acc)}
+.tbl td:nth-child(4){font-size:13px;color:var(--sub)}
+.hide .tbl td:nth-child(3) span{background:currentColor;border-radius:4px;cursor:pointer}
+.hide .tbl td:nth-child(3) span.open{background:none}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--sub);font-weight:400}}
+</style>
+<section id="listView" class="band"><div class="wrap">
+<div class="top"><h2 id="lTitle">1問1答</h2><label class="tg"><input type="checkbox" id="fHide">答えを隠す（タップで表示）</label></div>
+<div id="lWrap"><table class="tbl stack"><thead><tr><th>分野</th><th>問題</th><th>答え</th><th>出題年</th></tr></thead><tbody id="lBody"></tbody></table></div>
+</div></section>
+
+<style>
+footer{color:var(--sub);font-size:13px}
+</style>
+<footer class="band"><div class="wrap">出典：診療放射線技師国家試験 基礎医学大要（2014〜2025年、送付された過去問ファイル）。統計の数値や法令は出題当時のものを含むため、最新の公表値・現行法で確認してください。覚えた記録はこの端末のブラウザにだけ保存されます。<br><a href="./portal.html" style="color:inherit">← 学習ポータルに戻る</a></div></footer>
+
+<script>
+{
+const F={c:"細胞・組織・人体",m:"運動器",r:"呼吸器・縦隔",h:"循環器・脈管",g:"消化器・腹膜",n:"脳・神経",e:"内分泌",u:"泌尿器・生殖器",s:"感覚器・皮膚",b:"血液・免疫",p:"病理・腫瘍",d:"疾患各論",t:"治療・IVR・造影剤",i:"感染症",ph:"公衆衛生・疫学",l:"技師の業務・救急"};
+const D=[
+["c1","ATPを産生する細胞内小器官は？","ミトコンドリア","2025,2021,2018,2014"],
+["c2","異物や不要物を分解処理する細胞内小器官は？","リソソーム","2023,2015"],
+["c3","リボソームが付着する細胞内小器官は？","小胞体（粗面小胞体）","2016"],
+["c4","ヒトの細胞に存在しない構造は？","細胞壁","2024"],
+["c5","細胞質ではなく核の中にある構造は？","核小体","2022"],
+["c6","染色体（DNA）の複製が起こる細胞周期の時期は？","S期","2025"],
+["c7","1細胞中のDNA量が多い時期は？（2つ）","G2期・M期","2015"],
+["c8","減数分裂を生じる細胞がある臓器は？","精巣（卵巣）","2023,2014"],
+["c9","食道と同じ重層扁平上皮で覆われる臓器は？","肛門（ほかに皮膚・口腔・腟）","2025,2022,2017,2014"],
+["c10","胃・小腸・大腸・胆管・尿管のうち、粘膜が円柱上皮でないのは？","尿管（移行上皮）","2018"],
+["c11","直腸の粘膜上皮は？","単層円柱上皮","2020"],
+["c12","腱・爪・筋膜・骨膜・靱帯のうち、結合組織でないのは？","爪","2024"],
+["c13","横紋筋組織をもつ内臓は？","心臓（心筋は横紋筋だが骨格筋ではない）","2023,2021,2019,2016"],
+["c14","体を左右に分ける断面は？","矢状断面","2023"],
+["c15","手掌は人体の前面・後面のどちら？","前面","2023"],
+["c16","健常成人の体重に占める水の割合は？","約60％","2022"],
+["c17","正常な血液のpHは？","7.4（7.35〜7.45）","2017"],
+["c18","人体を構成する主要4大元素は？","酸素・炭素・水素・窒素","2024,2015"],
+["c19","リン酸・塩基・デオキシリボース・ヒストンのうち、DNAの構成要素でないのは？","ヒストン（タンパク質）","2016"],
+["c20","体温中枢がある部位と、寒冷時の代謝の変化は？","視床下部／代謝は亢進する","2024"],
+["m1","小児の骨年齢評価に用いる骨は？","手根骨","2024,2020"],
+["m2","手根骨で最も母指側にあるのは？","大菱形骨","2020"],
+["m3","手根骨8個は？","近位列：舟状骨・月状骨・三角骨・豆状骨／遠位列：大菱形骨・小菱形骨・有頭骨・有鉤骨","2019"],
+["m4","立方骨・月状骨・有頭骨のうち、足根骨はどれ？","立方骨（ほかに距骨・踵骨・舟状骨・楔状骨）","2023"],
+["m5","肩の回旋腱板を構成する4つの筋は？","棘上筋・棘下筋・小円筋・肩甲下筋（上腕二頭筋長頭腱は含まない）","2025"],
+["m6","腱板損傷を最も起こしやすい筋は？","棘上筋","2020"],
+["m7","頭蓋底を構成する骨は？（出題された2つ）","後頭骨・蝶形骨","2024"],
+["m8","成人で左右一対ある頭蓋骨は？","頭頂骨・側頭骨","2018"],
+["m9","眼窩を構成する骨は？（出題された2つ）","篩骨・蝶形骨","2017"],
+["m10","寛骨を構成する3つの骨は？","腸骨・坐骨・恥骨","2022"],
+["m11","成人で骨髄穿刺を行う部位は？","腸骨（腸骨稜）","2022"],
+["m12","扁平骨の例は？","腸骨（ほかに頭頂骨・肩甲骨・胸骨）","2018"],
+["m13","関節内靱帯をもつ関節は？","膝関節（前・後十字靱帯）","2014"],
+["m14","可動域が最も広い関節の形は？","球関節","2016"],
+["m15","2つの骨だけでできる単関節の例は？","肩関節","2020"],
+["m16","成人には存在しない骨の構造は？","骨端軟骨（成長後は骨端線になる）","2016"],
+["m17","筋原線維を構成するタンパク質は？","アクチン・ミオシン","2019"],
+["m18","咀嚼筋は？","咬筋・側頭筋・内側翼突筋・外側翼突筋","2015"],
+["m19","下腿の筋肉は？（出題された2つ）","腓腹筋・ヒラメ筋","2016"],
+["r1","気道の分岐の順番は？","気管支→細気管支→終末細気管支→呼吸細気管支→肺胞","2025"],
+["r2","吸気時の胸腔内圧は？","陰圧が強まる（陽圧にはならない）","2025"],
+["r3","吸気時に収縮する呼吸筋は？","横隔膜・外肋間筋","2025,2023"],
+["r4","腹式呼吸の主な筋は？","横隔膜","2014"],
+["r5","呼吸運動を助ける頸部の筋は？","胸鎖乳突筋","2017"],
+["r6","左肺に存在しない肺区域は？","S7（左はS1+2が融合）","2024,2022"],
+["r7","肺の組織に酸素を供給する栄養血管は？","気管支動脈（肺動脈は機能血管）","2020,2016"],
+["r8","肺でのガス交換の仕組みは？","拡散","2022"],
+["r9","左右の主気管支で垂直に近い走行をとるのは？","右主気管支（太く短い）","2021"],
+["r10","前縦隔にある構造物は？","胸腺","2020,2014"],
+["r11","前縦隔に好発する腫瘍は？","胸腺腫・奇形腫","2018"],
+["r12","横隔膜の大動脈裂孔を通るものは？","大動脈・胸管・奇静脈","2023,2020"],
+["r13","最も頭側にある副鼻腔は？","前頭洞","2022"],
+["r14","声帯の前方が付着する軟骨は？","甲状軟骨","2015"],
+["h1","右心房と右心室の間にある弁は？","三尖弁","2024,2014"],
+["h2","肺静脈が流入する部位は？","左心房","2023,2017"],
+["h3","肘静脈から注入した造影剤が、右心室・左心室・大動脈・肺静脈・肺動脈のうち最初に到達するのは？","右心室（上大静脈→右心房→右心室→肺動脈）","2024,2021"],
+["h4","静脈血が流れる動脈は？","肺動脈","2022"],
+["h5","右心房に開口する静脈は？","上大静脈・下大静脈（冠静脈洞）","2022"],
+["h6","卵巣動脈はどこから直接分岐する？","腹部大動脈","2024"],
+["h7","大動脈弓から直接分岐する3本の動脈は？","腕頭動脈・左総頸動脈・左鎖骨下動脈","2022"],
+["h8","子宮動脈はどの動脈から分岐する？","内腸骨動脈","2022,2019"],
+["h9","上行結腸を栄養する動脈は？","上腸間膜動脈","2021"],
+["h10","頸椎の横突孔を通る動脈は？","椎骨動脈","2023"],
+["h11","脳底動脈から直接分岐する動脈は？","上小脳動脈（ほかに後大脳動脈など）","2015"],
+["h12","門脈に流入する静脈は？","上腸間膜静脈・下腸間膜静脈・脾静脈・胃静脈（肝静脈は含まない）","2025,2020"],
+["h13","胸管が流入する静脈は？","左鎖骨下静脈（左静脈角）","2025"],
+["h14","右下半身のリンパ液が注ぐのは？","左の静脈角（胸管を経由）","2023,2015"],
+["h15","胎児の動脈管が大動脈とつないでいる血管は？","肺動脈","2021"],
+["h16","心電図のP波が表すのは？","心房の興奮","2020"],
+["g1","後腹膜臓器は？","十二指腸・膵臓・腎臓・副腎・上行結腸・下行結腸・腹部大動脈","2024,2023,2021,2020,2017"],
+["g2","後腹膜臓器でない消化管は？","胃・空腸・回腸・横行結腸・S状結腸","2023,2021"],
+["g3","腸間膜を有さないのは？（出題された2つ）","十二指腸・上行結腸","2024"],
+["g4","腹腔内で最も尾側にあるのは？","Douglas窩（直腸子宮窩）","2021"],
+["g5","Douglas窩に隣接する臓器は？","直腸","2024"],
+["g6","Vater乳頭（大十二指腸乳頭）に開口するのは？","総胆管（と主膵管）","2023"],
+["g7","大十二指腸乳頭がある部位は？","十二指腸下行脚","2015"],
+["g8","胃の主細胞から分泌されるのは？","ペプシノゲン（壁細胞は塩酸・内因子）","2021"],
+["g9","ガストリンを分泌する細胞が多い胃の部位は？","幽門部","2014"],
+["g10","胃壁の最も外側の層は？","漿膜","2022"],
+["g11","胃で十二指腸に続く部位は？","幽門","2018"],
+["g12","肝臓の機能はどれ？（脂肪の吸収・胆汁の貯蔵・グリコーゲンの貯蔵）","グリコーゲンの貯蔵（胆汁の貯蔵は胆嚢）","2022"],
+["g13","肝臓で産生されるのは？","血液凝固因子（アルブミンも）","2020"],
+["g14","門脈と肝静脈の2種類の静脈系をもつ臓器は？","肝臓","2014"],
+["g15","Meckel憩室がある部位は？","回腸","2020"],
+["g16","嚥下時に気道や鼻腔への食物の移動を防ぐのは？","喉頭蓋・軟口蓋","2014"],
+["n1","脳脊髄液が存在する腔は？","くも膜下腔","2025,2019"],
+["n2","脳幹を構成するのは？","中脳・橋・延髄","2022"],
+["n3","中脳にある構造は？","黒質","2023"],
+["n4","咳嗽反射の中枢がある部位は？","延髄","2025"],
+["n5","左右一対ある脳の構造は？","視床・被殻（脳梁・下垂体・松果体は正中に1つ）","2025,2017"],
+["n6","線条体を構成するのは？","被殻・尾状核","2019"],
+["n7","内包・脳梁・被殻・放線冠のうち、灰白質はどれ？","被殻","2024"],
+["n8","視覚野がある脳葉は？","後頭葉","2021,2016"],
+["n9","平衡感覚を司る脳の部位は？","小脳","2017"],
+["n10","眼球運動に関わる脳神経は？","動眼神経・滑車神経・外転神経","2025,2016"],
+["n11","上眼窩裂を通らない神経は？","視神経（視神経管を通る）","2024"],
+["n12","卵円孔を通る神経は？","下顎神経（三叉神経第3枝）","2019"],
+["n13","内耳孔を通る神経は？","顔面神経・内耳神経","2021"],
+["n14","頸静脈孔を通る脳神経は？","舌咽神経・迷走神経・副神経","2017"],
+["n15","舌の運動を支配する神経は？","舌下神経","2022"],
+["n16","顔面の知覚を伝える神経は？","三叉神経","2015"],
+["n17","声帯の動きを支配する神経は？","迷走神経（反回神経）","2018,2014"],
+["n18","手根管を通過する神経は？","正中神経","2024,2020"],
+["n19","副交感神経が興奮したときの作用は？","心拍数減少・縮瞳・消化管運動亢進","2021"],
+["n20","視交叉に解剖学的に最も近い部位は？","下垂体","2021"],
+["n21","血液関門をもつのは？（2つ）","大脳（血液脳関門）・胎盤（血液胎盤関門）","2014"],
+["e1","下垂体前葉から分泌されるホルモンは？","成長ホルモン・TSH・ACTH・プロラクチン・FSH・LH","2022,2020"],
+["e2","下垂体後葉から分泌されるホルモンは？","バソプレシン（抗利尿ホルモン）・オキシトシン","2015"],
+["e3","副腎から分泌されるホルモンは？","皮質：コルチゾール・アルドステロン／髄質：アドレナリン・ノルアドレナリン","2021,2019"],
+["e4","膵臓から分泌されるホルモンは？","インスリン・グルカゴン（ソマトスタチン）","2023,2016"],
+["e5","腎臓から分泌されるのは？","レニン（エリスロポエチン）","2018"],
+["e6","カルシウム代謝に関わるホルモンを分泌する臓器は？","甲状腺（カルシトニン）・副甲状腺（パラトルモン）","2017"],
+["e7","汗腺・乳腺・涙腺・唾液腺・副甲状腺のうち、内分泌器官はどれ？","副甲状腺（ほかは外分泌腺）","2025,2018"],
+["e8","子宮内膜の増殖に最も関係する卵巣のホルモンは？","エストロゲン","2021"],
+["e9","レニン・バソプレシン・アルドステロン・アンジオテンシン・ソマトスタチンのうち、尿量調節と関連が低いのは？","ソマトスタチン","2016"],
+["u1","腎臓で血液のろ過を行う部位は？","糸球体","2024,2015"],
+["u2","腎杯・糸球体・尿細管・Bowman嚢のうち、ネフロンに含まれないのは？","腎杯","2023"],
+["u3","尿細管での再吸収率が高いのは？","ブドウ糖（ほぼ全て再吸収）","2014"],
+["u4","左右の腎臓の高さの違いは？","右腎は左腎より低いことが多い","2019"],
+["u5","機能が低下すると貧血を起こす臓器は？","腎臓（エリスロポエチン低下）","2017"],
+["u6","受精が起こる場所は？","卵管（膨大部）","2023,2019"],
+["u7","精子が通過するのは？（出題された2つ）","精巣上体・精管","2018"],
+["u8","正常月経周期の順序は？","月経→卵胞期→排卵→黄体期→月経","2024"],
+["u9","前立腺は直腸に対してどちら側にある？","腹側","2017"],
+["s1","鼓膜に接する耳小骨は？","ツチ骨","2023"],
+["s2","音が伝わる順序は？","鼓膜→耳小骨→蝸牛→聴神経","2015"],
+["s3","内耳を構成するのは？","蝸牛・前庭・半規管","2022,2017"],
+["s4","耳管と直接交通するのは？","咽頭（上咽頭）","2020"],
+["s5","平衡感覚に関わる神経は？","前庭神経","2016"],
+["s6","光を受容する細胞がある部位は？","網膜","2022"],
+["s7","眼球を外転させる筋は？","外側直筋（外転神経が支配）","2014"],
+["s8","皮膚の働きで正しいのは？","体温を調節する","2021"],
+["b1","胎盤を通過する抗体は？","IgG","2025"],
+["b2","アレルギー性疾患で増加する血清指標は？","IgE","2020"],
+["b3","I型アレルギーに関わるのは？","IgE抗体・ヒスタミン（肥満細胞）","2024,2015"],
+["b4","白血球のうち無顆粒球は？","単球・リンパ球","2024"],
+["b5","血小板を産生する細胞は？","巨核球","2019"],
+["b6","赤血球の平均寿命は？","約120日","2020"],
+["b7","欠乏すると赤血球の産生が低下するのは？","鉄・ビタミンB12（葉酸も）","2018"],
+["b8","形質細胞に分化して抗体を産生する細胞は？","B細胞","2015"],
+["b9","リンパ球（T細胞）が分化・成熟する臓器は？","胸腺","2018"],
+["b10","獲得免疫に関与する臓器は？（2つ）","胸腺・骨髄","2024"],
+["b11","細胞性免疫と最も関連が深いのは？","移植免疫（T細胞）","2017"],
+["b12","移植したとき拒絶反応が最も起こりにくいのは？","角膜","2018"],
+["p1","壊死に伴う変化は？","細胞膜の破裂（炎症を伴う）","2025"],
+["p2","アポトーシスとは？","プログラムされた細胞死（炎症を伴わない）","2023"],
+["p3","急性期の炎症でみられるのは？","滲出液","2022"],
+["p4","急性期の膿瘍内部に主にみられる細胞は？","好中球","2018"],
+["p5","大量出血によるショックでみられる所見は？","心拍数の増加（血圧・尿量・心拍出量は低下）","2023,2019"],
+["p6","動脈の閉塞で梗塞を起こしにくい臓器は？","肝臓（門脈との二重血流）","2019"],
+["p7","皮膚筋炎・関節リウマチ・強皮症・SLE・痛風のうち、膠原病でないのは？","痛風","2017"],
+["p8","上皮性の悪性腫瘍を何という？","癌（非上皮性は肉腫）","2022"],
+["p9","慢性放射線皮膚炎が先行病変となる癌は？","有棘細胞癌","2025"],
+["p10","肝転移の原発腫瘍で最も多いのは？","大腸癌","2025"],
+["p11","転移性脳腫瘍の原発巣で最も多いのは？","肺癌","2022"],
+["p12","腎癌・乳癌・肺癌・食道癌・前立腺癌のうち、骨転移の頻度が低いのは？","食道癌","2015"],
+["p13","脳実質から発生する腫瘍は？","膠芽腫（神経膠腫）","2024"],
+["p14","小児に好発する脳腫瘍は？","髄芽腫","2016"],
+["p15","外頸動脈から血流を受けることが多い脳腫瘍は？","髄膜腫","2017"],
+["p16","神経鞘腫が最も多く発生する神経は？","聴神経（前庭神経）","2025"],
+["p17","小児に好発する腎腫瘍は？","Wilms腫瘍","2016,2015"],
+["p18","ウイルスと悪性腫瘍の組合せは？","HPV＝子宮頸癌、HBV・HCV＝肝細胞癌、HTLV-1＝成人T細胞白血病、HHV-8＝Kaposi肉腫（A型肝炎ウイルスは無関係）","2024,2017"],
+["p19","性ホルモンが増殖に関わる腫瘍は？","子宮体癌・前立腺癌（乳癌も）","2019"],
+["p20","肝細胞癌の腫瘍マーカーは？","AFP・PIVKA-II","2018"],
+["p21","肝細胞癌の特徴で正しいのは？","肝硬変患者からの発症が多い","2021"],
+["p22","食道・胃・小腸・結腸・直腸のうち、悪性腫瘍が最も少ないのは？","小腸","2024"],
+["p23","皮膚癌・下咽頭癌・食道癌で最も多い組織型は？","扁平上皮癌","2015,2014"],
+["p24","昇圧物質を分泌する腫瘍が発生する臓器は？","副腎（褐色細胞腫）","2014"],
+["d1","Basedow病で低下する検査値は？","TSH（FT3・FT4は上昇）","2023,2019"],
+["d2","甲状腺機能低下症を呈する疾患は？","橋本病","2020"],
+["d3","甲状腺ホルモンの不足でみられる症状は？","徐脈","2015"],
+["d4","Cushing病で過剰に分泌されるホルモンは？","副腎皮質刺激ホルモン（ACTH）","2024"],
+["d5","両耳側半盲の原因となる腫瘍は？","下垂体腺腫","2023"],
+["d6","下垂体の異常で起こる疾患は？（2つ）","尿崩症・先端巨大症","2018"],
+["d7","日本人で脳出血が多い部位は？","被殻・視床","2021"],
+["d8","頭蓋骨骨折の合併率が最も高いのは？","急性硬膜外血腫","2016"],
+["d9","慢性硬膜下血腫が起きやすいのは？","高齢者","2021"],
+["d10","認知症をきたす疾患で最も多いのは？","Alzheimer型認知症","2020"],
+["d11","Alzheimer型認知症で萎縮する部位は？","海馬","2019"],
+["d12","ドパミン作動性神経の機能低下で起こる疾患は？","Parkinson病","2017"],
+["d13","高齢者より若年者に多い神経疾患は？","多発性硬化症","2025"],
+["d14","虚血性心疾患は？","狭心症・心筋梗塞","2022"],
+["d15","先天性心疾患で最も多いのは？","心室中隔欠損症","2018"],
+["d16","胸部X線で木靴型の心陰影を示すのは？","Fallot四徴症","2014"],
+["d17","肺塞栓症と関係が深いのは？","深部静脈血栓症（大腿骨頭置換術後など）","2017,2015"],
+["d18","高血圧の原因となる疾患は？","腎動脈狭窄・褐色細胞腫","2017,2016"],
+["d19","黄疸・腹水・血小板増多・食道静脈瘤・高アンモニア血症のうち、肝硬変の合併症で誤っているのは？","血小板増多（実際は減少）","2025"],
+["d20","食道静脈瘤の原因で最も多いのは？","肝硬変","2019"],
+["d21","急性膵炎の主な成因は？","胆石・アルコール","2016"],
+["d22","胃潰瘍と関係する感染は？","ヘリコバクター・ピロリ","2015"],
+["d23","DICで認められる検査所見は？","D-ダイマー増加（血小板・フィブリノゲンは減少）","2025"],
+["d24","細菌性肺炎で異常高値になりやすい血液検査は？","白血球数","2025"],
+["d25","筋疾患のスクリーニングに用いる血液検査は？","クレアチンキナーゼ（CK）","2018"],
+["d26","自然気胸と最も関係が深いのは？","気腫性嚢胞（ブラ）","2019"],
+["d27","肺の容積が増加する疾患は？","慢性閉塞性肺疾患（COPD）","2014"],
+["d28","骨粗鬆症性椎体骨折が多い部位は？","下部胸椎〜上部腰椎","2024"],
+["d29","眼窩吹き抜け骨折が生じやすいのは？（2つ）","上顎洞・篩骨洞（眼窩下壁・内側壁）","2014"],
+["d30","眼窩吹き抜け骨折の症状で誤っているのは？","眼球突出（実際は陥凹する）","2016"],
+["d31","水腎症の原因は？（2つ）","尿管結石・神経因性膀胱","2023"],
+["t1","細胞外液性造影剤を使うMRIの前に確認する血液検査項目は？","eGFR","2025"],
+["t2","ヨード造影剤100mLを2mL/秒で静注した造影CTで最も多い反応は？","熱感","2021"],
+["t3","造影剤を逆行性に投与する検査は？","注腸造影・子宮卵管造影","2021"],
+["t4","緊急CTで造影剤が必要な疾患は？","肺血栓塞栓症","2020"],
+["t5","経カテーテル動脈塞栓術の対象は？（2つ）","骨盤骨折による出血・脳動脈瘤","2025"],
+["t6","動脈化学塞栓療法（TACE）が最も多く行われる疾患は？","肝細胞癌","2015"],
+["t7","永久塞栓物質は？","金属コイル（ゼラチンスポンジは一時的）","2019"],
+["t8","脳動脈瘤の治療法は？（2つ）","コイル塞栓術・クリッピング術","2015"],
+["t9","TAVIの対象疾患は？","大動脈弁狭窄症","2019"],
+["t10","糖尿病・高血圧・骨粗鬆症・尿管結石・易感染のうち、副腎皮質ステロイドの副作用で誤っているのは？","尿管結石","2023"],
+["t11","非ステロイド性抗炎症薬（NSAIDs）の作用は？","解熱・鎮痛（抗炎症）","2015"],
+["t12","癌性疼痛の医療用麻薬の使い方で誤っているのは？","「増量に上限がある」が誤り（経口が基本・時間を決めて・痛みに応じて投与）","2021"],
+["t13","アナフィラキシーショックの第一選択薬は？","アドレナリン","2022"],
+["t14","アナフィラキシーでアドレナリンを筋注する部位は？","大腿部（前外側）","2023"],
+["i1","空気感染する疾患は？","結核・麻疹・水痘","2024,2023,2021"],
+["i2","垂直感染する病原体は？（2つ）","B型肝炎ウイルス・ヒト免疫不全ウイルス","2020"],
+["i3","破傷風・帯状疱疹・インフルエンザ・トキソプラズマ症・CJDのうち、細菌による感染症は？","破傷風","2025"],
+["i4","結核・梅毒・淋病・帯状疱疹・クラミジアのうち、ウイルスによる感染症は？","帯状疱疹","2023"],
+["i5","梅毒・風疹・麻疹・C型肝炎・帯状疱疹のうち、原因がウイルスでないのは？","梅毒（細菌）","2018"],
+["i6","病原体の中で最も小さいのは？","プリオン（過去問の解答キーではウイルスも正解扱い）","2022"],
+["i7","経口感染するのは？","サルモネラ菌","2016"],
+["i8","ジカ熱・デング熱・日本脳炎・マラリア・風疹のうち、蚊が媒介しないのは？","風疹","2017"],
+["i9","日和見感染症の代表は？","ニューモシスチス肺炎","2019"],
+["i10","肺真菌症の原因は？","アスペルギルス","2019"],
+["i11","菌交代現象の要因は？（2つ）","抗菌薬の長期投与・免疫力低下","2014"],
+["i12","標準予防策で用いるのは？（2つ）","手指消毒用アルコール・ガウン（エプロン）（N95マスク・陰圧室は空気感染対策）","2022"],
+["i13","予防にワクチンが用いられる疾患は？","麻疹・B型肝炎・インフルエンザ（C型肝炎・HIVにはない）","2019,2016"],
+["i14","HIV感染者の排出物でウイルス量が多いのは？","精液","2017"],
+["ph1","集団を一定期間追跡する前向き観察研究は？","コホート研究","2025"],
+["ph2","疫学の観察対象は？","人間集団（患者個人ではない）","2018"],
+["ph3","二次予防は？","がん検診・早期治療","2022"],
+["ph4","三次予防の例は？","脳梗塞後の理学療法（リハビリテーション）","2015"],
+["ph5","日本人の死因の上位は？","1位 悪性新生物、続いて心疾患・老衰（最新の人口動態統計で確認）","2021,2020,2016"],
+["ph6","男性のがん死亡で最も多い部位は？","肺がん","2018"],
+["ph7","新規人工透析導入の原因で最も多いのは？","糖尿病性腎症","2025"],
+["ph8","生活習慣病の例は？","がん・慢性閉塞性肺疾患（1型糖尿病は含まない）","2023,2022"],
+["ph9","市町村のがん検診の対象に含まれないのは？","膵臓がん（対象は胃・肺・大腸・乳・子宮頸）","2017"],
+["ph10","喫煙と関連が少ない肺癌の組織型は？","肺腺癌","2016"],
+["ph11","アスベスト取扱者に起こる職業がんは？","悪性胸膜中皮腫","2024"],
+["ph12","電離放射線作業者の職業病の例は？","白内障","2024"],
+["ph13","イタイイタイ病の原因物質は？","カドミウム","2016"],
+["ph14","老年症候群の特徴で誤っているのは？","体重増加（転倒・嚥下障害・認知障害・歩行障害は特徴）","2024"],
+["ph15","公衆衛生の対象でないのは？","個人の疾患の治療","2020"],
+["l1","放射線治療中に患者が体調不良を訴えた。技師がしてよいことは？","照射を一時的に中断する","2025"],
+["l2","診療放射線技師の守秘義務は、技師でなくなった後は？","続く","2024"],
+["l3","造影検査のための静脈路確保は、技師が行えるか？","現在は可（2021年の法改正。告示研修の修了が条件）。2019年の問題は改正前のため不可","2019"],
+["l4","院内で倒れている人を見つけたら、まず行うことは？","意識と呼吸の確認、応援要請と救命処置","2021,2020"],
+["l5","成人の胸骨圧迫の深さとテンポは？","約5cm（6cmを超えない）、100〜120回/分","2018"],
+["l6","AEDで1回の除細動で効果がないときは？","胸骨圧迫とAEDを続ける（別の治療に切り替えない）","2016"],
+["l7","MRIで発熱の原因になるのは？","導電性ワイヤーを内在したカテーテル（RFによる発熱）","2021"]
+].map(([id,q,a,y])=>({id,f:id.replace(/\d+$/,''),q,a,y:y.split(','),star:y.split(',').length>1}));
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem('kiso-fc-known')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kiso-fc-known',JSON.stringify([...known]))}catch(e){}};
+let S={field:'all',freq:false,todo:false,mode:'card',order:D.map(d=>d.id),idx:0,flip:false,hide:false};
+
+$('fField').innerHTML='<option value="all">すべての分野</option>'+Object.entries(F).map(([k,v])=>`<option value="${k}">${esc(v)}（${D.filter(d=>d.f===k).length}）</option>`).join('');
+
+const pool=()=>{const m=new Map(D.map(d=>[d.id,d]));return S.order.map(i=>m.get(i)).filter(d=>d&&(S.field==='all'||d.f===S.field)&&(!S.freq||d.star)&&(!S.todo||!known.has(d.id)))};
+
+function draw(){
+  const P=pool();
+  $('sAll').textContent=D.length;$('sShow').textContent=P.length;$('sKnown').textContent=known.size;
+  $('fField').value=S.field;$('fFreq').checked=S.freq;$('fTodo').checked=S.todo;$('fHide').checked=S.hide;
+  $('mCard').setAttribute('aria-pressed',S.mode==='card');$('mList').setAttribute('aria-pressed',S.mode==='list');
+  $('cardView').style.display=S.mode==='card'?'':'none';$('listView').style.display=S.mode==='list'?'block':'none';
+  if(S.idx>=P.length)S.idx=Math.max(0,P.length-1);
+  const c=$('card');
+  if(!P.length){c.className='card';c.innerHTML='<div class="empty">この条件のカードはありません。絞り込みを変えてください。</div>';$('pos').textContent='0 / 0';$('prog').style.width='0';}
+  else{
+    const d=P[S.idx];
+    c.className='card'+(known.has(d.id)?' done':'');
+    c.innerHTML=`<div class="tag"><em>${esc(F[d.f])}</em><span>${d.y.map(esc).join('・')}年</span>${d.star?'<span class="st">★頻出</span>':''}</div><div class="q">${esc(d.q)}</div>`+(S.flip?`<div class="ans"><div class="a">${esc(d.a)}</div></div>`:'<div class="hint">タップ、またはスペースキーで答えを表示</div>');
+    $('pos').textContent=`${S.idx+1} / ${P.length}`;$('prog').style.width=((S.idx+1)/P.length*100)+'%';
+  }
+  $('lTitle').textContent=`1問1答（${P.length}問）`;
+  $('listView').classList.toggle('hide',S.hide);
+  $('lBody').innerHTML=P.map(d=>`<tr><td>${esc(F[d.f])}</td><td>${d.star?'★ ':''}${esc(d.q)}</td><td><span>${esc(d.a)}</span></td><td>${d.y.map(esc).join('・')}</td></tr>`).join('');
+}
+const go=n=>{const L=pool().length;if(!L)return;S.idx=(S.idx+n+L)%L;S.flip=false;draw()};
+const mark=ok=>{const d=pool()[S.idx];if(!d)return;if(ok)known.add(d.id);else known.delete(d.id);save();if(S.todo&&ok){S.flip=false;draw()}else go(1)};
+$('card').onclick=()=>{S.flip=!S.flip;draw()};
+$('bNext').onclick=()=>go(1);$('bPrev').onclick=()=>go(-1);
+$('bOk').onclick=()=>mark(true);$('bAgain').onclick=()=>mark(false);
+$('shuf').onclick=()=>{const a=D.map(d=>d.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}S.order=a;S.idx=0;S.flip=false;draw()};
+$('fField').onchange=e=>{S.field=e.target.value;S.idx=0;S.flip=false;draw()};
+$('fFreq').onchange=e=>{S.freq=e.target.checked;S.idx=0;S.flip=false;draw()};
+$('fTodo').onchange=e=>{S.todo=e.target.checked;S.idx=0;S.flip=false;draw()};
+$('fHide').onchange=e=>{S.hide=e.target.checked;draw()};
+$('mCard').onclick=()=>{S.mode='card';draw()};$('mList').onclick=()=>{S.mode='list';draw()};
+$('lBody').onclick=e=>{const s=e.target.closest('td:nth-child(3) span');if(s&&S.hide)s.classList.toggle('open')};
+addEventListener('keydown',e=>{if(S.mode!=='card'||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();S.flip=!S.flip;draw()}
+  else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+  else if(e.key==='k'||e.key==='K')mark(true);else if(e.key==='j'||e.key==='J')mark(false);});
+draw();
+}
+</script>
+</body>
+</html>
