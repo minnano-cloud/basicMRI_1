@@ -25,6 +25,12 @@
     .back { display:inline-block; margin-top:22px; color:var(--accent); text-decoration:none; font-weight:600; }
     .back:hover { text-decoration:underline; }
     footer { text-align:center; color:var(--muted); font-size:.85rem; padding:0 18px 28px; }
+    a.item { color:inherit; text-decoration:none; border-color:#9cc0e6; background:#eef6ff; }
+    a.item:hover { box-shadow:0 4px 14px rgba(50,103,168,.15); }
+    a.item:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .status.open { background:#e2f4eb; color:#165a43; font-weight:700; }
+    .section + .section { margin-top:16px; }
+    .sub { color:var(--muted); font-size:.92rem; margin:-6px 0 14px; }
   </style>
 </head>
 <body>
@@ -37,6 +43,16 @@
   </header>
   <main>
     <p class="intro">学習したい問題セットを選んでください。問題は順次追加予定です。</p>
+    <section class="section" aria-labelledby="head-late">
+      <h2 id="head-late">後期 練習問題</h2>
+      <p class="sub">5択・穴埋め・○×を組み合わせた練習問題です。画像問題もあります（画像はタップで拡大）。</p>
+      <div class="grid">
+        <a class="item" href="./xray-anatomy-head.html"><div><strong>頭部X線・鼻腔・副鼻腔</strong><div class="meta">16問</div></div><span class="status open">公開中</span></a>
+        <a class="item" href="./xray-anatomy-ear-orbit.html"><div><strong>耳・眼窩</strong><div class="meta">11問</div></div><span class="status open">公開中</span></a>
+        <a class="item" href="./xray-anatomy-brain.html"><div><strong>脳・脳神経・脳血管</strong><div class="meta">22問</div></div><span class="status open">公開中</span></a>
+        <a class="item" href="./xray-anatomy-spine.html"><div><strong>脊椎・脊髄</strong><div class="meta">22問</div></div><span class="status open">公開中</span></a>
+      </div>
+    </section>
     <section class="section" aria-labelledby="head-basic">
       <h2 id="head-basic">頭部基礎</h2>
       <div class="grid">
